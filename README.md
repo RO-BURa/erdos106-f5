@@ -44,10 +44,6 @@ python3 grid_all.py 0.1,0.2,0.3 # fixed-(s,t) grid check
 - J. Baek, J. Koizumi, T. Ueoro, arXiv 2411.07274 (axis-parallel case g(k² + 1) = k).
 - Haobo Yang, Three Squares in a Rectangle, arXiv 2608.13595 (five squares with an axis-parallel guillotine cut have total ≤ 2).
 
-## License
-
-Copyright (c) 2026 RO-BURa. All rights reserved. See `LICENSE`.
-
 ---
 
 ## 한국어 요약
