@@ -1,0 +1,16 @@
+0.05 0.1 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.05 0.4 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.05 0.785 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.05 1.2 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.15 0.1 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.15 0.4 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.15 0.785 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.15 1.2 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.3 0.1 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.3 0.4 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.3 0.785 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.3 1.2 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.45 0.1 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.45 0.4 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.45 0.785 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
+0.45 1.2 no layout escapes 2 The problem is infeasible. (HiGHS Status 8: model_
