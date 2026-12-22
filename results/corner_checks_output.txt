@@ -1,0 +1,5 @@
+1. half-plane formula, max error 4.440892098500626e-16
+2. single-line formulas vs geometry, max error 1.0547118733938987e-14
+3. cols - 1 at the R4 vertex = C*(C - 1)*(S - 1)/(S*(C - S))
+4. min of max(rows, cols)/d over the grid 1.0000004990012068
+5. largest d + corner sides found 1.9999994009316349

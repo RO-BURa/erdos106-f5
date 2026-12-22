@@ -156,3 +156,5 @@ Open items:
 - One tilted square: the ranges listed in §5, and an exact-arithmetic version of the covering.
 - Two tilted squares.
 - Three to five tilted squares. Fixed-angle exact models were checked at sample angles; one sample, (0.6, 0.3, 1.3), and small mixed tilts are undecided.
+
+Update in version 2: `CORNER.md` proves the Corner Lemma by hand, for one square of any size and tilt with four axis-parallel corner squares. That configuration no longer needs the covering of §5, including its small ranges. `CORNER.md` §3 also reduces f(5) ≤ 2, for any number of tilted squares, to one statement (G4) that is checked numerically only.
