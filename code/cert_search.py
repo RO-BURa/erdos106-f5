@@ -1,5 +1,5 @@
 # One tilted square T plus four axis squares. Search for layouts where neither the chain lemma
-# nor any balanced "four sides" bound proves total <= 2 - s*phi. Prepared by AI Assistant.
+# nor any balanced "four sides" bound proves total <= 2 - s*phi. Made with AI assistance.
 import numpy as np, itertools, sys
 DELTA=0.0
 from scipy.optimize import milp, LinearConstraint, Bounds

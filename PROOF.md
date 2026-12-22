@@ -1,6 +1,6 @@
 # Five squares in the unit square with exactly one tilted square
 
-Prepared by AI Assistant for RO-BURa. Draft, 2026-12-21.
+Made with AI assistance. Draft, 2026-12-21.
 
 ## 1. Problem and known results
 

@@ -1,4 +1,4 @@
-# Interval version 2 (first-order coupling).  Prepared by AI Assistant.
+# Interval version 2 (first-order coupling).  Made with AI assistance.
 # Products s*f(t) are bounded by s*f(t1) + w*[min f', max f'] with w = s*(t - t1) (McCormick on s, t).
 # For a box s in [s1,s2], t in [t1,t2] (0 < t1 < t2 <= pi/4; the case t > pi/4 is the mirror image),
 # we build a MILP RELAXATION of: "a layout of T (side s, angle t) and four axis squares in which

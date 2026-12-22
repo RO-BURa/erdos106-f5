@@ -2,7 +2,7 @@
 
 Five squares in the unit square when exactly one square is tilted (Erdős problem #106, case k = 2).
 
-Prepared by AI Assistant for RO-BURa.
+Made with AI assistance.
 
 ## What is here
 

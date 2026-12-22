@@ -1,4 +1,4 @@
-# Interval version of the one-tilted certificate search.  Prepared by AI Assistant.
+# Interval version of the one-tilted certificate search.  Made with AI assistance.
 # For a box s in [s1,s2], t in [t1,t2] (0 < t1 < t2 <= pi/4; the case t > pi/4 is the mirror image),
 # we build a MILP RELAXATION of: "a layout of T (side s, angle t) and four axis squares in which
 #   (a) every one of 18 Theorem-1* strips (width a = s' - eta) contains a line with free length < a,

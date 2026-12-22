@@ -1,5 +1,5 @@
 # Case R' last sub-case as a small MILP relaxation (T replaced by its box plus corner-triangle piece limits).
-# Prepared by AI Assistant.
+# Made with AI assistance.
 import numpy as np, itertools, sys
 from scipy.optimize import milp, LinearConstraint, Bounds
 def solve(s,t,Xside,extra=None,tl=60,nochain=False):

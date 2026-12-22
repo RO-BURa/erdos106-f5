@@ -1,4 +1,4 @@
-# Adaptive interval cover driver (resumable). Prepared by AI Assistant.
+# Adaptive interval cover driver (resumable). Made with AI assistance.
 import json, os, sys, time, numpy as np
 from multiprocessing import Pool
 import cert_interval2
