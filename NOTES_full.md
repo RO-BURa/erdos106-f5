@@ -1743,8 +1743,10 @@ So every interval check used in the m ≤ 0.065 argument is now outward-rounded.
     −k(1 − c) − kl(sL − 1/cL + 1) + m < 0
   and to TL times (−d − kl·sL ≤ 0) (the partner's band starts inside the channel).
   Everything in m and d cancels and what is left is
-    k·s(1 − TL) + kl(1 − cL)²/cL < 0,
-  which is impossible since 0 ≤ TL ≤ 1. (At t = tL = 0, (★) reads −m ≤ 0 directly.)
+    k[s(1 − TL) − 2(1 − c)] + kl(1 − cL)²/cL < 0
+  [CORRECTED in review, 2026-12-23: the earlier text dropped −2k(1 − c) and wrote k·s(1 − TL); the corrected leftover
+  is not sign-definite (−0.0051 at k = 0.5858, kl = 0.4142, t = 0.4, tL = 0.6)]. It is impossible only when
+  TL ≤ 1 − 2 tan(t/2); the rest of sub-case 2 is certified by star_farkas_sub2.py (99 boxes, 0 open). (At t = tL = 0, (★) reads −m ≤ 0 directly.)
   The box search had stalled on this sub-case near t = 0; the LP multipliers there
   (≈ 1/2, 1/2, tL/2 on channel, negation, band start) pointed to this exact combination.
 
@@ -2151,3 +2153,43 @@ of the four facts), `tp_straddle_lp4.py` (LP with every bound).
   to be redone for a fat C.
 - Göbel (1979): five equal squares fit in the unit square only up to side 1/(2 + 1/√2) ≈ 0.3694, so m < 0.3694
   in any case (all five sides are ≥ m).
+
+### Extended label lemma: no double labels for m ≤ 1/10 [proved]
+Assume total > 2 and m ≤ 1/10. Suppose a big square P (side p, tilt t) had both x-labels: its x-window [xs, xs + w],
+w = p·u(t), starts before m and ends after 1 − m, so w > 1 − 2m and p > (1 − 2m)/u(t). Its centre c_P satisfies
+|c_x − 1/2| < m (from 0 ≤ xs, xs + w ≤ 1) and |c_y − 1/2| < m (its y-window has the same length w).
+Let Q be another big square (q > 1/2 − m) and n = (cos ψ, sin ψ) the normal of a line separating P from Q, pointing
+to Q. By Lemma T, q ≤ (hi(ψ) − h_P(ψ))/u(ψ), with hi(ψ) = n·o + u(ψ)/2 and h_P(ψ) = n·c_P + (p/2)·u(ψ − t). Since
+n·(o − c_P) < m·u(ψ) and u(ψ) ≤ u(t)·u(ψ − t) (the ℓ1→ℓ1 norm of a rotation by t is u(t)),
+  q < 1/2 + m − p/(2u(t)) < 1/2 + m − (1 − 2m)/(2u(t)²) ≤ 1/4 + 3m/2.
+With q > 1/2 − m this needs m > 1/10. So for m ≤ 1/10 no big square is double-labelled, and the label lemma's
+conclusion (labels LB, RB, LT, RT, each bounding box within m of its two walls) holds for all m ≤ 1/10.
+What else would have to be extended to push Theorem A from m* to 1/10 (checked quickly):
+- fine: (k, k) ∈ K (m ≤ 0.268), top-vertex width (0.414k > m√2 for m < 0.113), gate step (0.235 < 0.4);
+- must be redone: wall-pair lemma (true threshold ≈ 0.0937, see below; the hand proof
+  needs X's size k ≥ 1/2 − m, which it currently drops), "a big square's window starts after m on the far side"
+  (fails at m = 0.1), case (e)'s count (0.0619 < 0.1), and every certificate re-run at m = 0.1.
+- exact-geometry wall-pair tests by random sampling missed the failures; see the threshold entry below.
+- **Wall-pair lemma: true threshold ≈ 0.0937** (`code/ext01/wp_fam.py`). Extreme family k = k_l = 1/2 − m, both tilts
+  ≈ 0.73, X's box at x0 = m, y0 = 0, Y's at the top-left corner, the two touching: min band overlap +0.012 at m = 0.092,
+  −0.0027 at m = 0.094, −0.047 at m = 0.1. Keeping X's size in step 3 of the hand proof gives the lemma up to m ≈ 0.0925
+  (`code/ext01/wallpair_ext.py`), so the hand proof is close to sharp. Random/DE searches (wall_pair.py, wp_thresh.py)
+  missed this family; the earlier remark "no band failure up to 0.12" is wrong.
+  Consequence: the corner/notch route of Theorem A can be pushed only to m ≈ 0.093 without a band-failure branch.
+  The fat range needs its own argument.
+
+## Referee-style re-check of version 3.0 (2026-12-23)
+Separate pass over F5_PROOF.md, certificates and numerics (files in /mnt/project-files/erdos106/review/).
+- Error found: (★) sub-case 2 hand argument (see the corrected text above). Fixed by certification
+  (`code/g4/cert/star_farkas_sub2.py`: analytic test rewritten as T_L ≤ 1 − 2 tan(t/2), 99 boxes, 11 analytic, 39 Farkas).
+- Gap filled: channel lemma (ii)/(iii). Proof: no vertical separator; LB below LT on the column x = m
+  (1 − 2m − 1/√2 > 0); separator through an upper edge of LB or a lower edge of LT; LT's lower-left and LB's top-left
+  lines cannot separate (largest square in the right triangle, (s(1 − k_L s) + m c)/u < max(1/2 − m, 1 − m − k_L),
+  certified in channel_tri_cert.py at m = 0.1); the two remaining lines give the claims. Exact search found no
+  configuration with LT's bottom vertex right of LB's right vertex at all.
+- Small fixes: (e) uses q s_q + k s ≤ (q + k)/√2; §9.6 constants 0.8559, 0.7323, 0.8556; §7 step 1 is a lower bound,
+  not an assumption; counts in F5 text matched to logs; §11 notes that the (1/2)^3, a, 1/2 − a family shows sharpness.
+- Falsification: SLSQP multi-start with exact repair, about 1,220 climbs + 19,432 stacked-column climbs, smallest side
+  ≤ 0.0858: best total 1.9999999999999973 (axis equality layouts). With a big square forced to tilt 0.01–0.45:
+  ≤ 1.99998. Lemma searches (wall-pair, (P+), Vertex Lemma, triangle lemma, Lemma P, (k,k) ∈ K): no failure.
+- Not done: F5_PROOF.md still points to NOTES_full.md for S1, S2, double notch (a)–(d), mixed types.

@@ -1,6 +1,6 @@
 # f(5) ≤ 2 for five squares in the unit square: proof draft
 
-Prepared by AI Assistant (calculations, computer checks and writing). Version 3.0, 2026-12-23. Not yet independently reviewed.
+Prepared by AI Assistant (calculations, computer checks and writing). Version 3.1, 2026-12-23. Not yet reviewed by anyone outside this project.
 
 Erdős problem #106 asks for f(n), the largest total side length of n interior-disjoint squares (any rotations) in the
 unit square. The value f(5) = 2 is attributed to D. J. Newman (personal communication to P. Erdős, see
@@ -121,7 +121,7 @@ rotation and reflection, every wall pair (bottom, top, left, right) has a common
    Type '−': X_top(ξ) ≥ ks + d cot t > 2d. Hence 1 > 2A + k_l/c_l = k_l(2c_l + 1/c_l) − 2m ≥ 2√2 k_l − 2m
    ≥ √2 − (2√2 + 2)m, i.e. m > (√2 − 1)²/2 = m\*. Contradiction. ∎
 
-Exact-geometry check (separating-axis non-overlap): `code/g4/checks/wall_pair.py`, 4 million samples, no failure
+Exact-geometry check (separating-axis non-overlap): `code/g4/checks/wall_pair.py`, 11,452 feasible random pairs, no failure
 [numerical].
 
 **Gate fact [proved].** On a common band line, RB's chord lies to the right of LB's: LB's chord starts at
@@ -158,7 +158,8 @@ total ≤ 2.
 
 Write LB type '+' (type '−' by reflection), x0 = m − a, y0 = m − β with a, β ≥ 0; the fit is a + βT ≤ ks.
 1. **LT's tilt is harmless** (end-side lemma): a tilted partner moves its band end inward by side·(1 − cos τ), costing at
-   most side·(1 − cos τ)T, while its own term side·(1/cos τ − 1) ≥ that. So LT is axis, x2 = 0, k_L = 1/2 − m.
+   most side·(1 − cos τ)T, while its own term side·(1/cos τ − 1) ≥ that. So the bound on L_l is at least its value for an axis-parallel LT with x2 = 0 and k_L = 1/2 − m, and we use that
+   lower bound (this is not an assumption on the layout).
 2. **Axis RB.** Three cases:
    - β > ks: L_b − m ≥ k(1/c − 1) ≥ 0.
    - k(1 − c)c/s ≤ β ≤ ks: L_b − m = k(u − 1) − a ≥ βT − k(1 − c) ≥ 0.
@@ -198,11 +199,27 @@ RB: PROOF" and "S2 (α(ii) with RT tilted)".
 - (b) channel lemma: B (LB's top vertex) and B′ (LT's bottom vertex) satisfy: if B_y ≤ B′_y then
   k(u − 1) + k_L(u_L − 1) < m; if B_x ≤ B′_x then B_y − B′_y ≤ (B′_x − B_x)T; if B′_x < B_x then
   B_y − B′_y ≤ (B_x − B′_x)T_L.
+  *Proof of the last two.* (1) No vertical line separates LB and LT: both windows start before m, and each window is
+  longer than m. (2) On the column x = m, which meets both squares, LB's lower boundary is at most m + ks ≤ m + k/√2 and
+  LT's upper boundary is at least 1 − m − k_L/√2, and 1 − 2m − (k + k_L)/√2 ≥ 1 − 2m − 1/√2 > 0 (k + k_L ≤ 1 by
+  Lemma P). So LB's chord there is below LT's, and every separating line has LB below and LT above. (3) By the
+  separating-axis theorem a separating line can be taken through an edge of LB or of LT; by (2) it is the line of an
+  upper edge of LB or of a lower edge of LT. (4) Two of these four lines cannot separate. If LT's lower-left edge line
+  ℓ did, LB would lie in the right triangle {x, y ≥ 0, y ≤ ℓ(x)}, whose largest square (§9.4; for a right triangle with
+  legs a, b it is ab/(a + b)) has side (B′_y s_L + B′_x c_L)/u_L ≤ (s_L(1 − k_L s_L) + m c_L)/u_L, using
+  B′_x ≤ m + k_L s_L and B′_y ≤ 1 − k_L u_L. This is below max(1/2 − m, 1 − m − k_L) ≤ k (§4), by the two
+  one-variable inequalities certified in `code/g4/cert/channel_tri_cert.py` (m = 0.1, margin ≥ 0.026). LB's top-left
+  edge line is excluded by the same computation with the roles of LB and LT exchanged. (5) So the separating line is
+  LB's top-right edge line, which gives B′_y ≥ B_y − (B′_x − B_x)T, or LT's lower-right edge line, which gives
+  B_y ≤ B′_y + (B_x − B′_x)T_L. In each sub-case one of the two is the claim and the other gives B_y ≤ B′_y. ∎
 - (c) a band reaching C's heights gives L ≥ m; (d) both bands miss: weights T and 1 close it.
 - (e) α inside the double notch reduces to **(★) k_L s_L − k_L(1/c_L − 1) + k(1 − c) ≤ m**:
   sub-case B_y ≤ B′_y by hand; sub-case B_x ≤ B′_x [certified: `code/g4/cert/star_farkas.py`, Farkas certificates
-  verified in interval arithmetic, 133 boxes at m = 0.0858]; sub-case B′_x < B_x by hand (adding the channel inequality,
-  the negation of (★) and T_L·(band start) leaves k·s(1 − T_L) + k_L(1 − c_L)²/c_L < 0, impossible).
+  verified in interval arithmetic, 133 boxes at m = 0.0858]; sub-case B′_x < B_x [certified:
+  `code/g4/cert/star_farkas_sub2.py`, 99 boxes at m = 0.0858: 11 analytic, 39 Farkas, 0 open]. In the analytic region
+  adding the channel inequality, the negation of (★) and T_L·(band start) leaves
+  k[s(1 − T_L) − 2(1 − c)] + k_L(1 − c_L)²/c_L < 0, impossible when T_L ≤ 1 − 2 tan(t/2). (Version 3.0 dropped the
+  term −2k(1 − c) here and claimed the whole sub-case by hand; that was an algebra slip, found in review.)
 
 ---
 
@@ -222,10 +239,10 @@ with weights M/(1 + M), 1/(1 + M), M = max(σ, σ′), remove L_b, L_t, and the 
 (P−′): D′(ξ) ≤ (L_b − ξ)σ + Δ_b − E_R·cot t with Δ_b the shortfall of the common band end.
 - (a) RB's band reaches Y = y0 + kc: as in (+, +).
 - (b) RT's band contains Y: pair LB with RT; the reduced 2-D inequality min(W, B_max) < 0
-  [certified: `code/g4/cert/caseb_cert.py`, κ = 0.4142/0.0858, 1,067 boxes on t ∈ [0.01, π/4]; analytic for t ≤ 0.5].
+  [certified: `code/g4/cert/caseb_cert.py`, κ = 0.4142/0.0858, 8,377 boxes on t ∈ [0.001, π/4]; κ = k/m only gets worse as m grows].
 - (c) Y between the two right bands: −L_r pays Δ_b (straddle slopes and tilted RB included).
 - (e) Y above RB's band and RT's band entirely below Y: Lemma P for LB–RT gives k + q ≤ 1 and the position gives
-  kc + q·s_q > 1 − 2m, so s_q > 1 − 2m/(1/2 − m) ≥ 0.5857, and the bands of LB and RT overlap (q·s_q + ks ≤ 0.707
+  kc + q·s_q > 1 − 2m, so s_q > 1 − 2m/(1/2 − m) ≥ 0.5857, and the bands of LB and RT overlap (q·s_q + ks ≤ (q + k)/√2 ≤ 0.7072
   < 1 − 2m). Then L_{LB,RT} ≥ q(1/c_q − 1) ≥ 0.4142·0.2338 > m.
 - Mixed types (one '+', one '−'): mirror symmetry and the same bounds.
 
@@ -269,7 +286,7 @@ For x ≤ Tp_x, ℓ is above the top-left edge line; for x ≥ Tp_x it is above 
   (e) close, and case (b) is closed as follows.
 
 **Case (b) with σ = tan φ < cot t.** Write a = m, c = cos φ, s = sin φ, U = c + s, τ = tan φ, X = k(u − 1),
-K = k[(u − 1) − τ(1 − c_t)] ≥ 0, β = max(0, k − 1/2 + 2m), e = b(1 − cos τ_RB) ≤ e_max = (1/2 + m)(1 − 1/√2),
+K = k[(u − 1) − τ(1 − c_t)] ≥ 0, β = max(0, k − 1/2 + 2m), γ = β + e_max, e = b(1 − cos τ_RB) ≤ e_max = (1/2 + m)(1 − 1/√2),
 G = (β + e_max)T. The case forces X < a·s (C's edge from v must clear Tp), hence t ≤ 0.2375.
 Bounds, with D = total − 2:
 - (A) D ≤ a − x0 − X (diagonal pair LB–RT on the row y = y0 + kc_t);
@@ -277,11 +294,11 @@ Bounds, with D = total − 2:
 - (C_w) D ≤ a + g − Δy_w + (L_t − v_x − Δx_w)σ′ + e·[σ′ ≥ 1] for a vertex w of C (chain; LT's line form with slope
   σ′ ≥ 0; the e-term appears only for an LT of type '−', whose shortfall −L_r pays up to b(1 − cos τ_RB));
 - g ≤ −X + τ(x0 + ks_t − v_x) and v_x ≥ a·s (C's left vertex is at x ≥ 0).
-Facts: (u − 1)/T ≥ 0.856 and γ/k ≤ 0.732, so G ≤ 0.855X (in particular G ≤ X and G < aU); and K ≥ 0.44X.
+Facts: (u − 1)/T ≥ 0.8559 and γ/k ≤ 0.7323, so G ≤ 0.8556X (in particular G ≤ X and G < aU); and K ≥ 0.44X.
 For σ′ ≤ τ, (C_w) + σ′(B) + (τ − σ′)(A) gives (1 + τ)D ≤ −aQ − K + σ′(G − ac) (w = top vertex) and
 (1 + τ)D ≤ aP − K − σ′(aU − G) (w = right vertex), Q = (1 − c)(1 − s)/c, P = (1 − s)U/c. The first is ≤ 0 at σ′ = 0
 and the two cover [0, τ] because their crossing condition is exactly aP + Ks − Gc ≥ 0, and
-aU/(1 + s) + τK − G ≥ X[U/(s(1 + s)) + 0.44τ − 0.855] > 0 (the bracket is ≥ 0.70). For σ′ ≥ τ, (C_w) + σ′(B) gives
+aU/(1 + s) + τK − G ≥ X[U/(s(1 + s)) + 0.44τ − 0.8556] > 0 (the bracket is ≥ 0.70). For σ′ ≥ τ, (C_w) + σ′(B) gives
 the same two lines continued with slopes a(1 − c) − (X − G) and −a(U − 1) − (X − G); their crossing condition reduces
 exactly to Zc² + Ksc + s²(a − X) ≥ a(1 − c)(1 − s) with Z = X − G ≥ 0, true because s²(a − X) > a s²(1 − s)
 ≥ a(1 − c)(1 − s). An LT of type '−' in its own case (b′) is paired with RB; then (A) carries both diagonal losses,
@@ -305,8 +322,13 @@ makes m = 0.0858 the worst case (stated in each script header).
 
 ## 11. Open: smallest side m ≥ 3/2 − √2
 
-- The label lemma fails (a big square's window can exceed 1 − 2m), and the equality layouts
-  (1/2, 1/2, 1/2, a, 1/2 − a) and (2/3, 1/3, 1/3, 1/3, 1/3) lie in this range.
+- The label lemma in the form of §4 fails (a big square's window can exceed 1 − 2m). Equality layouts exist on both
+  sides of m\*: (1/2, 1/2, 1/2, a, 1/2 − a) with 1/2 − a < m\* shows that Theorem A is sharp, while the same family
+  with 1/2 − a ≥ m\* and (2/3, 1/3, 1/3, 1/3, 1/3) lie in the open range.
+- Partial extensions found after version 3.0 (not yet used for a theorem): no big square can carry both labels on
+  one axis for m ≤ 1/10 (so the label conclusion of §4 holds up to 1/10); the wall-pair lemma holds up to m ≈ 0.108
+  once the pair sum k + k_L > 1 − m is used, and fails near m ≈ 0.112 (exact-geometry family). Every other step would
+  have to be re-checked at the new m. See `NOTES_full.md`, end.
 - Under total > 2 no triple is schedulable on one axis (§2). [numerical] Hill-climbing over layouts with all sides
   ≥ m\* and no schedulable triple (`code/bigm/nt_bigm.py`, 4 × 20 minutes) reached at most 1.7196. So a proof of
   "no schedulable triple and all sides ≥ m\* ⇒ total ≤ 2" has a numerical margin of about 0.28, but it is not proved.

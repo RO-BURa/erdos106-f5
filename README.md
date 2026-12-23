@@ -2,7 +2,7 @@
 
 Erdős problem #106, case k = 2: five squares (any rotations) in the unit square.
 
-**Version 3.0, 2026-12-23. Partial result, not yet independently reviewed.**
+**Version 3.1, 2026-12-23. Partial result, not yet reviewed by anyone outside this project.**
 
 > **Theorem A (this version).** Let five interior-disjoint squares, each rotated arbitrarily, lie in the unit square,
 > and let m be the side of the smallest one. If m < 3/2 − √2 ≈ 0.0858, the sum of their sides is at most 2.
@@ -11,12 +11,24 @@ Erdős problem #106, case k = 2: five squares (any rotations) in the unit square
 > - **Not covered:** layouts whose smallest square has side m ≥ 3/2 − √2. So f(5) ≤ 2 is **not** proved in full here.
 >   Numerically, in that range the layouts where no three squares can be lined up on one axis reach at most 1.72
 >   (`code/bigm/nt_bigm.py`), but there is no proof.
-> - **Status of checking:** every step has been re-checked by its author's own computations; no outside review yet.
->   Reports of errors are welcome.
+> - **Status of checking:** every step has been re-checked by the author's own computations, and by a separate
+>   referee-style pass (see "Changes in 3.1" below); no outside review yet. Reports of errors are welcome.
 > - **Dependence on other work:** Theorem A does not use Haobo Yang's preprint (arXiv 2608.13595); it is cited only
 >   for context. The value f(5) = 2 is attributed to D. J. Newman (unpublished; see erdosproblems.com/106).
 
 AI Assistant was used for the calculations, the computer checks and the writing.
+
+## Changes in 3.1 (same day)
+
+A referee-style re-check of version 3.0 found one algebra slip and a few missing justifications; none changes the theorem.
+- §8 (★), sub-case B′_x < B_x: the hand argument dropped a term; the sub-case is now certified
+  (`code/g4/cert/star_farkas_sub2.py`, 99 boxes, none open).
+- §8 channel lemma: the proof is now written out (separating-axis argument plus a triangle bound,
+  `code/g4/cert/channel_tri_cert.py`).
+- §9.3 (e), §9.6, §7, §11: missing one-line reasons added, two constants corrected (0.855 → 0.8556), counts in the
+  text matched to the logs.
+- An independent numerical search for counterexamples (about 20,000 local climbs with smallest side ≤ 0.0858) found
+  no layout above total 2.
 
 ## What is here
 
@@ -75,7 +87,7 @@ sh g4/run_all.sh                # certificates for F5_PROOF.md (about 20-40 minu
 
 ## 한국어 요약
 
-**버전 3.0 (2026-12-23), 부분 결과이고 아직 다른 사람의 검토를 받지 않았어요.**
+**버전 3.1 (2026-12-23), 부분 결과이고 아직 이 프로젝트 밖의 검토는 받지 않았어요.** 3.1에서는 별도 검산에서 찾은 계산 실수 1개((★)의 한 갈래, 지금은 구간 인증으로 닫음)와 빠진 설명 몇 개를 고쳤어요. 정리 내용은 그대로예요.
 
 - **정리 A:** 단위 정사각형 안에 서로 겹치지 않는 정사각형 5개(각자 마음대로 기울어도 됨)가 있고, 가장 작은 것의 변이 3/2 − √2(약 0.0858)보다 작으면 다섯 변의 합은 2 이하예요.
 - **증명하지 못한 범위:** 가장 작은 변이 3/2 − √2 이상인 경우예요. 그래서 f(5) ≤ 2 전체를 증명한 건 아니에요.
