@@ -2,6 +2,8 @@
 
 Prepared by AI Assistant. Version 2 of this repository (2026-12-23).
 
+**Note (version 3):** the open statement G4 of §3 is now settled for layouts whose smallest side is below 3/2 − √2; see `F5_PROOF.md`. The range m ≥ 3/2 − √2 is still open.
+
 This file adds three hand-proved results to the one-tilted-square work in `PROOF.md` and records where a full proof of f(5) ≤ 2 stands. Every statement is marked **[proved]** (hand proof given here) or **[numerical]** (checked by computer only).
 
 Notation: the unit square is [0,1]², o = (1/2, 1/2). A square of side d has tilt t, s = sin t, c = cos t, u = s + c. Two squares are *disjoint* if their interiors are disjoint.

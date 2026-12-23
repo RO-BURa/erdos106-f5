@@ -1,0 +1,2 @@
+max |LP - 2A/F| over 300 random triangles: 2.020085487774992e-15
+min over th_b+th_t<=arctan2 of (min F - F(0)): -4.440892098500626e-16 (>= -1e-12 means the axis square is largest)
