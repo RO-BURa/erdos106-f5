@@ -1,0 +1,10 @@
+k 0.35 b 0.35 boxes 305
+k 0.35 b 0.6 boxes 1591
+k 0.6 b 0.35 boxes 257
+k 0.6 b 0.6 boxes 707
+float pi/4 below true pi/4: True
+sliver ok 0.35 0.35 True
+sliver ok 0.35 0.6 True
+sliver ok 0.6 0.35 True
+sliver ok 0.6 0.6 True
+ALL OK total boxes 2860

@@ -1,6 +1,6 @@
 # Prepared by AI Assistant.
 # Interval certificate for the reduced case-(b) statement (LB '-', LT '+', C of any tilt), units m = 1:
-#   min(W, Bmax) < 0  on  phi in [0, pi/2], t in [T0, pi/4], sigma = cot t, kappa = 0.4142/0.0858,
+#   min(W, Bmax) < 0  on  phi in [0, pi/2], t in [T0, pi/4], sigma = cot t, kappa = 0.4/0.1,
 #   E = kappa (1 - cos t)(1 - sin t)/sin t.
 # Case A (tan phi < sigma):  Bt = sigma(1-c-s) + (1-c) - E ,  Bm = sigma(1-c-s) + 1 - E
 # Case B (tan phi >= sigma): Bt = sigma(1-s) + 1-c-s - E ,   Bm = sigma(1-s) + 1 - s - E
@@ -9,7 +9,7 @@ import sys
 from mpmath import iv
 from collections import deque
 iv.prec=90
-KAP=iv.mpf('0.4142')/iv.mpf('0.0858')
+KAP=iv.mpf('0.4')/iv.mpf('0.1')
 T0=float(sys.argv[1]) if len(sys.argv)>1 else 1e-3
 PI2=float((iv.pi/2).b); PI4=float((iv.pi/4).b)
 def ok(pb,tb):

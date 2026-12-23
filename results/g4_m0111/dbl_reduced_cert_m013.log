@@ -1,0 +1,9 @@
+types (1, 1, 1) boxes 82045 ok 18132 infeasible 22891 stuck 0
+types (1, 1, -1) boxes 16397 ok 2903 infeasible 5296 stuck 0
+types (1, -1, 1) boxes 16481 ok 2702 infeasible 5539 stuck 0
+types (1, -1, -1) boxes 13255 ok 2235 infeasible 4393 stuck 0
+types (-1, 1, 1) boxes 81771 ok 18087 infeasible 22799 stuck 0
+types (-1, 1, -1) boxes 16747 ok 2912 infeasible 5462 stuck 0
+types (-1, -1, 1) boxes 15603 ok 2626 infeasible 5176 stuck 0
+types (-1, -1, -1) boxes 12999 ok 2209 infeasible 4291 stuck 0
+m <= 0.13 ALL OK

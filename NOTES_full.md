@@ -2193,3 +2193,197 @@ Separate pass over F5_PROOF.md, certificates and numerics (files in /mnt/project
   ≤ 0.0858: best total 1.9999999999999973 (axis equality layouts). With a big square forced to tilt 0.01–0.45:
   ≤ 1.99998. Lemma searches (wall-pair, (P+), Vertex Lemma, triangle lemma, Lemma P, (k,k) ∈ K): no failure.
 - Not done: F5_PROOF.md still points to NOTES_full.md for S1, S2, double notch (a)–(d), mixed types.
+
+## Extending Theorem A to m ≤ 1/10 (2026-12-23, in progress)
+Setting: total > 2, smallest side m ≤ 0.1, big sides in [0.4, 0.6], any two big sides sum to more than 1 − m.
+- Label lemma: holds (no double label for m ≤ 1/10, proved above). "Window starts after m on the far side" is then
+  immediate: a square without the L label has its x-window starting at ≥ m.
+- Wall-pair lemma for m ≤ 1/10 [certified]: in step 3 keep X's size and use k + k_l ≥ 1 − m:
+  type '+': 1 ≥ kc + A tan t + k_l/c_l, type '−': 1 ≥ ks + A cot t + k_l/c_l, with A = k_l c_l − m < ks.
+  `code/ext01/cert01/wall_pair01_cert.py`: both right sides > 1.00004 on all boxes (597 + 165 boxes). Step 2 at 0.1:
+  1 − 2m = 0.8 > 0.6·1.2258 = 0.7355. True threshold of this lemma ≈ 0.112 (family in wp_fam2.py).
+- **Q2 in closed form [proved]:** Q2(t) = T·[1/2 − 2m − k(1 − s)/(1 + c)] (algebra: (1 − c)/(sT) = c/(1 + c)).
+  (1 − s)/(1 + c) decreases from 1/2 at t = 0, so Q2 > 0 for t > 0 iff k ≤ 1 − 4m; since k ≤ 1/2 + m this is
+  exactly m ≤ 1/10. This replaces the Q2 interval certificate for all m ≤ 1/10.
+- G at m = 0.1: ALL OK (1,274 boxes, `cert01/G_cert.py`); small t: G/t ≥ 0.3 + 0.4·0.485 − 0.50005·0.6 = 0.194 > 0.
+- caseb at κ = 4 (m = 0.1, k ≥ 0.4): 10,651 boxes, 0 stuck. dn_tilt: 863 boxes, 0 stuck. (★) sub-case 1: 251 boxes,
+  0 stuck; sub-case 2: 163 boxes, 0 stuck. Channel triangle exclusion: certified at m = 0.1 already.
+- Still to check at m = 0.1: (P+) certificate (running) and its small-t bound; S1, S2; double notch (a)–(d) and the
+  channel lemma's first case; §9.3 (e) count (0.0619 < 0.1 with the old count); §9.6 constants; (P−′); gate step.
+- **Size facts sharpened [proved]:** under total > 2 every big side p < (1 + m)/2 (the other three big sides are each
+  ≤ 1 − p by Lemma P and sum to more than 2 − m − p), and any two big sides differ by less than m (q > 2 − m − p −
+  2(1 − p) = p − m). At m = 0.1: big sides in (0.4, 0.55).
+- **Case (e) at m ≤ 0.1 [certified]:** the old count q(1/c_q − 1) ≥ m fails (min ≈ 0.094 at m = 0.1). New split, with
+  A = q(1/c_q − 1) and the row inside both bands: either A ≥ k s(c − s)/c, and then L_{LB,RT} − x0 ≥ k(1/c − 1) + A
+  ≥ k(u − 1) (since u − 1 = (1/c − 1) + s(c − s)/c), which is exactly the input of case (b), so case (b)'s argument
+  (and its certificate) applies; or k(1/c − 1) + A ≥ m and (I_RT) closes directly. `cert01/case_e01_cert.py`:
+  555 boxes over (t, t_q, k, q) with k, q ∈ [0.4, 0.55], k + q ≤ 1, |k − q| < m, kc + q s_q > 1 − 2m; 0 open.
+  Worst margin about 0.017 (at t ≈ 0.2); the split fails from m ≈ 0.105.
+- **Theorem A extended to m ≤ 1/10 (version 3.2, 2026-12-23).** All certificates re-run at m = 0.1 (big sides
+  [0.4, 0.6]): wall_pair01 (597 + 165), G (1,274), caseb κ = 4 (10,651), case_e01 (555), dn_tilt (863), (★) sub 1 (251)
+  and sub 2 (163), channel triangle, (P+) on [0.04, π/4] (324,889 + 50,643) and [0.025, 0.04] (517,801 + 96,511); all
+  pass. (P+) small t < 0.025 by hand (0.007498 < 0.008328). §9.6 constants at m = 0.1: t ≤ 0.2988, (u − 1)/T ≥ 0.8119,
+  G ≤ 0.8503X, K ≥ 0.4247X, bracket ≥ 0.688; tp_families (9.5M points, max −2.5e-9) and tp_claims re-run.
+  Counterexample search with smallest side ≤ 0.1 (review/search5_m01.py, 902 climbs): best 2 (axis equality).
+  The next bottlenecks: no-double-label (exactly 1/10), case (e) split (≈ 0.105), wall-pair (≈ 0.112).
+- Second referee-style pass on the 3.2 extension (review2/): no error in the mathematics. Closed the "still to check"
+  item above: S1, S2, double notch (a)–(d), channel lemma first case, (P−′) have no m-dependent constants except the
+  channel step (0.8 − 0.7071 > 0) and the gate fact (0.225 < 0.4). Fixes in version 3.3: §9.6 sentence that the new
+  case (e) option 1 feeds §9.6's own case (b) computation through bound (A); simpler second no-double-label proof
+  pu < (1 + m)/√2 < 1 − 2m for m < (√2 − 1)/(1 + 2√2) ≈ 0.108; t < 0.2987; G/X max 0.85027 (needs k < (1 + m)/2);
+  certificate range statements; CORNER.md; gq_check re-run at m = 0.1. Its search: 131 + 69 climbs, nothing above 2.
+
+## Fat range m > 1/10: landscape (2026-12-23)
+`code/fat/fatmap.py` (SLSQP, exact SAT check; smallest side in [MU, MU + 0.05]; square WHO forced to tilt ≥ TAU):
+- MU = 0.1: a big-ish square tilted 0.03 → 1.99985; tilted 0.15 → 1.99709 (sides 0.347, 1/2 × 3, 0.15: the
+  (1/2)^3, a, 1/2 − a family with the a-square tilted; 2 − 1.99709 = 0.0029 = s·φ(t), φ = (1 − c)(1 − s)/(c + s)).
+  C itself tilted 0.03 → 1.99705, 0.15 → 1.98618.
+- MU = 0.2: tilt 0.03 → 1.99979, 0.15 → 1.99791; C tilted 0.03 → 1.99992, 0.15 → 1.97236.
+So in the fat range the extremal tilted layouts are exactly the one-tilted-square family of PROOF.md (loss s·φ(t),
+second order in t); the range is tight and a proof must show that several tilted squares lose at least as much.
+This is the small-tilt stability question around the equality families (1/2)^3, a, 1/2 − a and (2/3, (1/3)^4),
+(1/2, 1/2, (1/3)^3). Theorem A's corner machinery handles it for m ≤ 1/10; beyond, the label structure itself changes
+(e.g. in (1/2)^3, a, 1/2 − a with 1/2 − a > 1/10 the smallest square is a wall square next to a corner square).
+- **Beyond 1/10, groundwork (2026-12-23):**
+  - Case (e) with LB's left gap at the top of RT's band added to A (A' = q(1/c_q − 1) + T·max(0, 1 − 2m − q s_q − ks)):
+    the two-way split holds up to m ≈ 0.18 (grid: margin 0.056 at 0.12, 0.007 at 0.17, fails at 0.2).
+  - No double label up to m ≈ 0.1168: combine q < 1/2 + m − p/(2u) with q > p − m and p > (1 − 2m)/u:
+    (1 − 2m)(1/u + 1/(2u²)) ≥ 0.9571(1 − 2m) ≥ 1/2 + 2m iff m ≤ 0.1168.
+  - Q2 closed form holds while (1 + m)/2 ≤ 1 − 4m, i.e. m ≤ 1/9.
+  - Wall-pair: hand step 3 with all size facts reaches m ≈ 0.109 (type '+': 0.99703 at m = 0.111; worst X tilted 0.60,
+    Y nearly axis, k_l at its minimum); the true lemma fails at ≈ 0.112, so beyond ≈ 0.11 a band-failure branch is needed.
+  - Certificates at m = 0.11 (k ∈ [0.39, 0.6]): G (1,398), caseb κ = 3.55 (12,579), dn_tilt (1,311), (★) 375 + 247,
+    (P+) t ≥ 0.04: all pass (`code/ext01/cert011/`).
+  So the corner route reaches about m = 0.108 without new ideas. Past ≈ 0.112 the wall-pair band can fail and past
+  ≈ 0.117 a big square can span a whole axis; both need their own branch, and the fat-range map shows the problem stays
+  tight (second-order tilt losses) there.
+- **No double label up to m ≈ 0.1329 [proved]:** if P spans more than 1 − 2m, each of the other three big squares has
+  q_i < 1/2 + m − p/(2u) (same argument as before), while q1 + q2 + q3 > 2 − m − p (total > 2, C = m). Hence
+  p(1 − 3/(2u)) > 1/2 − 4m. The factor 1 − 3/(2u) is negative (u ≤ √2), so this is impossible for m ≤ 1/8; using
+  p > (1 − 2m)/u and that 1/u − 3/(2u²) increases on [1, √2]: impossible while −0.0429(1 − 2m) ≤ 1/2 − 4m, i.e.
+  m ≤ 0.1329.
+- **Q2 up to m = 1/8 [proved]:** in S3′ the partner bound k_L − x0 ≥ 1/2 − 2m can be replaced by max(1/2, k) − 2m
+  (two big sides differ by less than m). Then Q2/T > max(1/2 − 2m, k − 2m) − k/2 ≥ 1/4 − 2m ≥ 0.
+- **Obstacles found on the way to m = 1/8:**
+  - §6 top vertex of a type '+' square: the impossibility needs k(u − 1)/T > m√2 with k ≥ 1/2 − m, i.e.
+    0.414(1/2 − m) > m√2, m < 0.1132. Beyond that C can straddle the top vertex of a strongly tilted type '+' square;
+    a new case like §9.6 is needed.
+  - §9.6: at m = 1/8, G/X reaches 1.107 (claim X ≥ G fails by −0.022m), bracket still ≥ 0.38, and the numerical
+    seg2 coverage is still 100% (`code/ext01/cert0125/tp_claims.py`), so only the hand write-up needs a change.
+  - (P+): at m = 0.15 the certificate gets stuck even with exact size ranges (k ≈ 0.369, b ≈ 0.519, t ≈ 0.47,
+    τ ≈ 0.35); at m = 1/8 running.
+  - G and case (b): pass at m = 0.15.
+  - Update: (P+) at m = 1/8 with exact size ranges PASSES on t ∈ [0.04, π/4] (556,437 + 72,407 boxes, 0 stuck).
+    tp_families up to m = 1/8: 14.1M points, max −2.5e-9. dn_tilt / (★) at m = 0.15: still running (slow).
+  - Summary of what m = 1/8 would still need: top-vertex straddle for type '+' (new case, m > 0.1132), wall-pair
+    beyond ≈ 0.109 (band-failure branch, numerically closed by L_b + L_t ≥ m up to ≈ 0.16, not yet certified),
+    the §9.6 write-up without X ≥ G, case (e) certificate with A′, (P+) small-t bound, channel triangle at 1/8,
+    and the remaining certificates at 1/8.
+  - Top vertex of a type '+' square: closed either by the width bound or by (I) with L_b ≥ k(1/c − 1) ≥ m, up to
+    m ≈ 0.12 (k = 1/2 − m is the worst; at 1/8 a sliver t ∈ [0.717, 0.723] is left).
+  - **Binding step for any extension past ≈ 0.109: the wall-pair lemma** (hand step 3 stops at ≈ 0.109, the lemma
+    itself at ≈ 0.112). Next piece of work: a certified band-failure branch (when a wall pair has no common band,
+    L_b + L_t ≥ m or L_l + L_r ≥ m from the corner losses alone; numerically true to ≈ 0.16), including the case where
+    two wall pairs at the same corner fail together.
+- **Band-failure branch, first look (2026-12-23, refresh run):**
+  - A corner square can fail the band test with BOTH wall partners (`code/ext01/double_fail.py`: at m = 0.12 and
+    0.15 such layouts exist geometrically). In the double failures found, the corner square can even be axis-parallel:
+    the partners are tilted near 45°, so the losses sit on the partners (k_l(1/c_l − 1) ≈ 0.25), not on the corner
+    square (`double_fail2.py`: min of k(1/c − 1) + min(x0, y0) − m is −m).
+  - Consequence: the branch cannot be closed by "the other pairing has both bands". When a row pair and a column pair
+    fail at the same corner, neither (I) nor (III) is available, and a pair bound without a common band is needed:
+    for two squares on one wall with no common full-chord band, k + k_l ≤ 1 − (offsets + tilt terms). That is the next
+    lemma to find; the failure layouts all have a partner tilted near 45°, whose own k(1/c − 1) is large.
+  - Column bound without a common band (column at X's band end, Y's chord partial): loss ≥ k(1/c − 1) +
+    k_l(1/c_l − 1) − gap/(s_l c_l) + y0 + y2. Alone it can be below m (min −0.072 at m = 0.115, −0.26 at 0.14,
+    `fail_column.py`), so it must be combined with the opposite pair's loss or with another column/row. Open.
+  - A left-pair band failure needs a tilt of at least 0.594 (m = 0.11), 0.427 (0.13), 0.329 (0.16) on one of the
+    two squares (`fail_tilt.py`, DE).
+  - Double failure at one corner (no vertical band with the wall partner above, no horizontal band with the partner
+    to the right), full five-square search with corner offsets ≤ m (`code/fat/dblfail.py`, SLSQP + exact check,
+    CCW tilts only): best totals 1.72–1.82 at m ∈ [0.11, 0.16], 1.73–1.82 at m ∈ [0.15, 0.2]. In every best layout one
+    square sits at 45°. So the double failure has a margin of about 0.18; a crude argument should do (for a corner
+    square at 45°, y-windows of the wall pair disjoint gives k√2 + k_l u_l ≤ 1, i.e. a loss 0.414k > m; otherwise
+    the partner must dip into the 45° square's notch). Single failures close through the other pairing (above).
+  - Partial-chord pair loss (any row h: k + b ≤ 1 − L(h), L(h) = gaps + (chord_X(h) − k) + (chord_Z(h) − b)) is
+    the natural replacement for band losses in failure cases. Test `code/fail/genloss.py` (random four-corner layouts
+    with a double failure at LB): rejection sampling is too slow (no double failure found in 10 minutes even with tilts
+    biased to 0.35–π/4). Next: make it adversarial (optimise inside the dblfail.py model with the row maximum as an
+    inner grid), or derive the 45°-square argument by hand.
+  - **Double failure closes numerically with partial-chord losses.** 31 valid double-failure layouts from
+    `code/fat/dblfail_dump.py` (m ∈ [0.11, 0.19]); `code/fail/eval_dump.py`: max(Lb* + Lt*, Ll* + Lr*) − m ≥ 0.034 in
+    all of them (typical 0.18–0.29), so (I) or (III) with best-row partial-chord losses gives total ≤ 2 there.
+    Status of the band-failure branch: single failure → other pairing with band losses (numerical to ≈ 0.16);
+    double failure → partial-chord losses (numerical, small sample). Needed for a proof: a hand or certified version of
+    both. The adversarial DE (`genloss_de.py`) could not find feasible double failures on its own (feasible set thin).
+- **Single band failure, certified up to m = 0.14.** If one wall pair (say LB–LT) has no common band, steps 1–2 of the
+  wall-pair proof still give, on the column ξ at the end of the partner's band, 1 ≥ X_top(ξ) + k_l/c_l with
+  d = ξ − x0 ∈ [A, ks), hence x0 ≥ k_l c_l − d. Then
+  F = k_l c_l − d + k(1/c − 1) + k_l(1/c_l − 1) − m ≥ 0 for every admissible d
+  [`code/fail/single_fail_cert.py 0.14`: 853 + 447 boxes, none open; F decreases in d, d ≤ min(ks, slack/T) (type '+')
+  or min(ks, slack·T) (type '−'); sizes k, k_l ∈ [1/2 − m, (1 + m)/2], |k − k_l| < m, 1 − m ≤ k + k_l ≤ 1; monotone in m].
+  So x0 + k(1/c − 1) + x2 + k_l(1/c_l − 1) ≥ m, and if the bottom and top bands exist, (I) closes the layout. Opposite
+  failures (left and right) close the same way. Step 2 of the wall-pair proof needs 1 − 2m > 1.2258(1 + m)/2, i.e.
+  m < 0.148.
+  Remaining for the band-failure branch: adjacent double failure (a corner square with no band with either wall
+  partner); numerically closed by partial-chord losses (31 layouts, margin ≥ 0.034).
+  - Adjacent double failure, thoughts: every two-pair partition then pairs the corner square X either with a failing
+    partner or with its diagonal partner, so the proof must use partial-chord losses (rows or columns outside a full
+    band) or a diagonal argument. For X at 45° the diagonal direction ψ = π/4 gives useful widths (X spans k along ψ,
+    an axis-parallel RT spans q√2, so separation along ψ costs about k(1 − 1/√2)), but X and RT need not be separated
+    along ψ. Not finished.
+  - Double failure, reduction attempt: for a failing pair, the column at the end of the partner's band gives a
+    partial-column loss L'_L = X_top(ξ) − k + y2 + k_l(1/c_l − 1) (type '+': X_top = y0 + kc + dT). With the opposite
+    pair's band loss, (III') total ≤ 2 + m − L'_L − L_r and (I') total ≤ 2 + m − L'_B − L_t; the claim
+    max(L'_L + τ_Z, L'_B + τ_Y + x2) ≥ m involves three squares and two gaps (about 12 variables), too many for the
+    box certificates used so far. STOPPED HERE (2026-12-23 08:00). Options: a hand split by which square carries the
+    large tilt (X near 45°, or both partners near 45°), or a smarter certificate that eliminates offsets and gaps by
+    monotonicity first.
+- **Adjacent double failure, certified up to m = 0.13 (2026-12-23 08:xx).** Reduction: for a failing wall pair with X's
+  band beyond the end of P's band, the column at the end of P's band gives k + p ≤ 1 − L′ with
+  L′ = X_top(ξ) − k + p(1/c_p − 1) + (offset) ≥ LA(X, P) := kc − k + (p c_p − m)T + p(1/c_p − 1) (X type '+';
+  ks − k + (p c_p − m)cot t + ... for '−'), because d = ξ − x0 ≥ p c_p − m; the orientation is possible only if
+  p c_p − m < ks and p c_p − m ≤ dmax (column inequality). Offsets only help and are dropped. With the opposite pairs'
+  band losses ≥ τ: (III′) total ≤ 2 + m − L′_left − τ_Z, (I′) total ≤ 2 + m − L′_bottom − τ_Y.
+  `code/fail/dbl_reduced_cert.py 0.13`: max(L′_left + τ_Z, L′_bottom + τ_Y) ≥ m on all boxes, 8 type combinations
+  (the bottom pair is read after the diagonal reflection, which flips X's type), none open. Sampling margin ≈ 0.03 at 0.13.
+- Three or more failing wall pairs: none in 3M reduced samples at m = 0.12–0.14 (`tri_reduced.py`); certificate
+  `no_triple_fail_cert.py 0.13` (8 variables, types free per pair) running in four parts.
+- **At most two wall pairs can fail, certified up to m = 0.13:** `no_triple_fail_cert.py 0.13`, four parts
+  (165,869 + 315,371 + 553,311 + 798,351 boxes), none open.
+- **So the band-failure branch is closed for m ≤ 0.13:** if no wall pair fails, the wall-pair lemma's bands exist;
+  if exactly one pair or two opposite pairs fail, (I) or (III) closes the layout (single-failure certificate);
+  if two adjacent pairs fail, (I′) or (III′) closes it (double-failure certificate); three or more cannot fail.
+  This removes the wall-pair bottleneck for an extension of Theorem A up to m = 1/8.
+  Still needed for m ≤ 1/8: top vertex of a type '+' square (sliver t ∈ [0.717, 0.723] at k ≈ 1/2 − m), §9.6 write-up
+  without X ≥ G, case (e) certificate with A′, (P+) for t < 0.04 at 1/8, channel triangle at 1/8, dn_tilt and (★)
+  at 1/8, and re-checks of the remaining hand constants.
+- **Toward Theorem A for m ≤ 1/9 (2026-12-23 09:xx).**
+  - Channel lemma triangle exclusion: with k ≥ max(1/2 − m, 1 − m − k_L, k_L − m) it holds up to m ≈ 0.117;
+    certified at 1/9 (`code/ext01/cert0111/channel_tri_cert.py 0.1112`, 75 boxes, margin 0.0014). Fails at 0.12.
+  - At m = 0.12 (covers 1/9): dn_tilt (3,013 boxes), (★) sub 1 (801), sub 2 (435), case (e) with LB's left gap
+    (587 boxes) all pass (`code/ext01/cert012/`).
+  - Covered by earlier runs: G and case (b) at 0.15, (P+) t ≥ 0.04 at 1/8, band-failure branch at 0.13,
+    no double label to 0.1329, Q2 to 1/8, top vertex of '+' to ≈ 0.1225.
+  - §9.6 at 1/9: t ≤ 0.3563, (u − 1)/T ≥ 0.7684, G ≤ 0.9197X, K ≥ 0.4099X, bracket ≥ 0.599.
+  - Hand constants at 1/9: top-vertex width 0.414·0.3889 = 0.1611 > 0.1573 = m√2; gate 0.2366 < 0.3888; G small-t
+    0.1884; case (b) analytic κ = 3.5; (P+) small t < 0.02: 0.005555 < 0.006227.
+  - Running: (P+) on t ∈ [0.02, 0.04] at 1/9; counterexample search with smallest side ≤ 0.1112.
+
+## Version 3.4 assembled (2026-12-23)
+- (P+) on t in [0.02, 0.04] at m = 0.1112 passed (671,097 + 119,357 boxes). Hand bound below t = 0.02 at 1/9:
+  0.006226 > 0.005556.
+- Counterexample search with smallest side <= 0.1112 (seeds 41, 42; 374 + 431 climbs): best 1.99999999999999 after
+  repair, no layout above 2.
+- New top_vertex_cert.py: width bound or (I) at m = 0.1112, 20,000 t-pieces, all OK.
+- dbl_reduced_cert.py re-run at 0.13 for the package log: ALL OK.
+- Package: code/g4/cert_m0111/ (index README_cert_m0111.md), results/g4_m0111/, run_all_m0111.sh; F5_PROOF.md and
+  README at version 3.4 (Theorem A for m <= 1/9). Separate check of 3.4 still to do.
+- Next bottlenecks above 1/9: channel triangle (~0.118), top vertex of '+' (~0.1225), (P+) at larger m.
+
+## Version 3.5 (2026-12-23): separate check of 3.4
+- Referee pass (files in review3/): no mathematical error. Gaps fixed in text: §7 step 1 keeps k_L (needed for
+  k_L > k − m) and states the capped branch L_l − m ≥ k(1 − s)(1 − c)/s; §5 band-failure bullets reordered, with
+  orientation/type handling stated. Constants: (P+) small t 0.00624, §9.6 bracket ≥ 0.598, t < 0.3559; top-vertex
+  width alone only to ≈ 0.113 (rest via (I)). Script headers fixed; "unprocessed" count added to final lines.
+- Referee's recomputed §9.6 constants at 1/9: (u − 1)/T ≥ 0.7688, G/X ≤ 0.9191, K/X ≥ 0.4101.

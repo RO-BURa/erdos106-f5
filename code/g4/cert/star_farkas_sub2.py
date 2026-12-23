@@ -8,7 +8,7 @@ from scipy.optimize import linprog
 from mpmath import iv
 from collections import deque
 iv.prec=80
-ZB=[(0.4142,0.5858),(0.4142,0.5858),(0.0,0.0858),(-0.0858,0.0858)]   # k, kl, m, d boxes (superset of the true ranges)
+ZB=[(0.4,0.6),(0.4,0.6),(0.0,0.1),(-0.1,0.1)]   # k, kl, m, d boxes (superset of the true ranges)
 def rows(t,tl,sub,lib):
     sin,cos,tan=(np.sin,np.cos,np.tan) if lib=='np' else (iv.sin,iv.cos,iv.tan)
     s,c,T=sin(t),cos(t),tan(t); sl,cl,TL=sin(tl),cos(tl),tan(tl)
@@ -58,7 +58,7 @@ def near_origin_ok(tbox,lbox,sub):
     t=iv.mpf(list(tbox)); tl=iv.mpf(list(lbox))
     s,c,T=iv.sin(t),iv.cos(t),iv.tan(t); sl,TL=iv.sin(tl),iv.tan(tl)
     if sub==1:   # R_A: m + kl sL <= k c (1-T) with worst constants
-        return (iv.mpf('0.0858')+iv.mpf('0.5858')*sl-iv.mpf('0.4142')*c*(1-T)).b<=0
+        return (iv.mpf('0.1')+iv.mpf('0.6')*sl-iv.mpf('0.4')*c*(1-T)).b<=0
     else:        # R_B: s(1 - TL) - 2(1-c) >= 0
         # referee fix: R_B in monotone form, s(1-TL)-2(1-c) = s[(1-TL)-2 tan(t/2)] >= 0
         return (1-iv.tan(iv.mpf(lbox[1]))-2*iv.tan(iv.mpf(tbox[1])/2)).a>=0

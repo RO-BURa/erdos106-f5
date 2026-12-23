@@ -3,18 +3,18 @@
 #  (i)   B_y <= B'_y:          need k(u-1) + kL(uL-1) < m
 #  (ii)  B_x <= B'_x:          need k(u-1) + kL(uL-1) - m < (m + kL sL - k s) T
 #  (iii) B'_x < B_x:           need k(u-1) + kL(uL-1) - m < (m + k s - kL sL) TL
-# Show all three fail on {t, tL in [0, pi/4], t + tL >= 1, k, kL in [0.4142, 0.5858], k + kL >= 0.9142}, m = 0.0858 worst
+# Show all three fail on {t, tL in [0, pi/4], t + tL >= 1, k, kL in [0.4, 0.6], k + kL >= 0.9}, m = 0.1 worst
 # (every inequality is weakest at the largest m).
 from mpmath import iv
 from collections import deque
-iv.prec=80; M=iv.mpf('0.0858'); PI4=float((iv.pi/4).b)
+iv.prec=80; M=iv.mpf('0.1'); PI4=float((iv.pi/4).b)
 def ok(tb,lb,kb,qb):
-    if tb[1]+lb[1]<1 or kb[1]+qb[1]<0.9142: return True          # outside the domain
+    if tb[1]+lb[1]<1 or kb[1]+qb[1]<0.9: return True          # outside the domain
     t,tl,k,q=(iv.mpf(list(x)) for x in (tb,lb,kb,qb))
     s,c,T=iv.sin(t),iv.cos(t),iv.tan(t); sl,cl,TL=iv.sin(tl),iv.cos(tl),iv.tan(tl)
     L=k*(s+c-1)+q*(sl+cl-1)
     return (L-M).a>=0 and (L-M-(M+q*sl-k*s)*T).a>0 and (L-M-(M+k*s-q*sl)*TL).a>0
-q=deque([((1-PI4,PI4),(1-PI4,PI4),(0.4142,0.5858),(0.4142,0.5858))]); n=bad=0
+q=deque([((1-PI4,PI4),(1-PI4,PI4),(0.4,0.6),(0.4,0.6))]); n=bad=0
 while q:
     bx=q.popleft(); n+=1
     if ok(*bx): continue

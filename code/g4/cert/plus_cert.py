@@ -1,14 +1,14 @@
 # Prepared by AI Assistant.
-# Certificate for (P+):  L_b - x0 >= k(1-c)/T  for LB of type '+', partner RB of either type, m <= 0.0858.
+# Certificate for (P+):  L_b - x0 >= k(1-c)/T  for LB of type '+', partner RB of either type, m <= 0.1.
 # Delayed band start (otherwise Case A identity). With e_min = max(0, kc - m - b s'):
 #   RB '-':  L_b - x0 >= k(1/c-1) + b(1/c'-1) + B,  B = e_min*tan(tau) if e_min <= b(c'-s'), else e_min*T + b(c'-s')(tan tau - T),
 #            and for tau <= t simply B = e_min*T  (the max over the two band endpoints is at least the value at lo).
 #   RB '+':  L_b - x0 >= k(1/c-1) + b(u'-1) + e_min*T.
-# m = 0.0858 is the worst case (m enters only through e_min). Boxes in (t, tau, k, b), t >= 0.04; t < 0.04 by hand (notes, sharper small-t bound).
+# m = 0.1 is the worst case (m enters only through e_min). Boxes in (t, tau, k, b), t >= 0.04; t < 0.04 by hand (notes, sharper small-t bound).
 from mpmath import iv, mpf
 from collections import deque
 iv.prec=80
-M=iv.mpf('0.0858')
+M=iv.mpf('0.1')
 def lower(tb,ub,kb,bb,typ):
     t=iv.mpf(list(tb)); tau=iv.mpf(list(ub)); k=iv.mpf(list(kb)); b=iv.mpf(list(bb))
     s,c,T=iv.sin(t),iv.cos(t),iv.tan(t); sp,cp,Tp=iv.sin(tau),iv.cos(tau),iv.tan(tau)
@@ -28,7 +28,7 @@ def lower(tb,ub,kb,bb,typ):
     return max(cand)
 PI4=float((iv.pi/4).b)
 for typ in ('-','+'):
-    q=deque([((0.04,PI4),(0.0,PI4),(0.4142,0.5858),(0.4142,0.5858))]); n=0; bad=0; ok=0
+    q=deque([((0.04,PI4),(0.0,PI4),(0.4,0.6),(0.4,0.6))]); n=0; bad=0; ok=0
     while q:
         bx=q.pop(); n+=1
         if lower(*bx,typ)>=0: ok+=1; continue

@@ -1,13 +1,13 @@
 # Prepared by AI Assistant. Numerical scan of the sufficient conditions for the V3 families (open piece of 9.6).
 import numpy as np
 rng=np.random.default_rng(0); N=4_000_000
-m=rng.uniform(1e-4,1.5-2**.5,N); k=0.5+m*rng.uniform(-1,1,N)
+m=rng.uniform(1e-4,0.1,N); k=0.5-m+rng.uniform(0,1,N)*(1.5*m)
 t=rng.uniform(0,1,N)**2*np.pi/4; phi=rng.uniform(0,1,N)*(np.pi/2-t)
 st,ct=np.sin(t),np.cos(t); u=st+ct; T=st/ct
 s,c=np.sin(phi),np.cos(phi); U=s+c; tp=s/c
 sel=(k*(u-1)<m*s)&(phi>1e-6)&(t>1e-7)
 m,k,t,phi,st,ct,u,T,s,c,U,tp=[x[sel] for x in (m,k,t,phi,st,ct,u,T,s,c,U,tp)]
-beta=np.maximum(0,k-0.5+2*m); gam=beta+(0.5+m)*(1-2**-.5); G=gam*T
+beta=np.maximum(0,k-0.5+2*m); gam=beta+(1+m)/2*(1-2**-.5); G=gam*T
 K=k*((u-1)-tp*(1-ct)); P=(1-s)*U/c; Q=(1-c)*(1-s)/c
 print("samples",len(m))
 print("(1) min (aU - G)/m:",((m*U-G)/m).min())

@@ -4,7 +4,7 @@
 import numpy as np
 def fams(m,k,t,phi,sg):
     s,c=np.sin(t),np.cos(t); u=s+c; T=s/c; sp,cp=np.sin(phi),np.cos(phi); tp=sp/cp; up=sp+cp
-    beta=max(0.0,k-0.5+2*m); emax=(0.5+m)*(1-np.cos(np.pi/4))
+    beta=max(0.0,k-0.5+2*m); emax=(1+m)/2*(1-np.cos(np.pi/4))
     E1=max(sg*emax*T if sg>=1 else 0.0, 0.0)      # e(1[sg>=1] - sg(1-T)) <= this
     K=k*((u-1)-tp*(1-c))                           # >= 0
     out=[]
@@ -18,11 +18,11 @@ def fams(m,k,t,phi,sg):
         r=m*(1-sp-sp*tp-sg*(up-1)) - Kp + sg*beta*T + E1
         out=[top/(1+sg), r/(1+sg)]
     return min(out)
-m_list=np.linspace(0.0,0.0858,8)[1:]
+m_list=np.linspace(0.0,0.1,9)[1:]
 worst=-9; nbad=0; n=0
 for m in m_list:
-  for k in np.linspace(0.5-m,0.5+m,7):
-    for t in np.linspace(1e-4,0.3,80):
+  for k in np.linspace(0.5-m,(1+m)/2,7):
+    for t in np.linspace(1e-4,0.31,85):
       s,c=np.sin(t),np.cos(t); u=s+c
       for phi in np.linspace(1e-3,np.pi/2-t-1e-6,120):
         if k*(u-1)>=m*np.sin(phi): continue
