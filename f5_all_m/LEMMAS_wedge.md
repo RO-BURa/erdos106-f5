@@ -1,6 +1,6 @@
 # Wedge lemmas N22–N26: total ≤ 2 in every wedge
 
-Prepared by AI Assistant, 2026-12-24. Hand proofs, computer-assisted in N25 and N26. No outside review. **f(5) ≤ 2 is not proved here.**
+Prepared by AI Assistant, 2026-12-24. Hand proofs, computer-assisted in N25 and N26. No outside review. See `PROOF_ASSEMBLY.md` for the whole argument.
 
 Used: N7, N8, N9 (its proof), N10 (`LEMMAS_push.md`), N12 (`F5_REDUCTION.md`), L3 (pairs with φ).
 
@@ -215,8 +215,8 @@ d(2cos t_D + sin t_D) + Y_A + a·cos θ_A ≤ 1 + X_A. The other pairs (right or
 
 This is computer-assisted in N25 (`smallbox.py`, `mixT1.cpp`) and in N26 (`steepcell.cpp`). The arithmetic there is padded double precision, not exact.
 
-## What is left for one middle square
+## The other positions with one middle square
 
-In the seven classes with one middle square (9, 12, 28, 30, 32, 56, 63) the wedge was one of four position types. The other three are left: A above and B below P, its mirror image, and both below. By N17 these are its cases 1 (closed), 3, 4 and 5, each with one pair error.
+In the seven classes with one middle square (9, 12, 28, 30, 32, 56, 63) the wedge was one of four position types. The other three (A above and B below P, its mirror image, and both below) are closed in `LEMMAS_one_middle.md`.
 
 **Checks.** `wedge_check/steps.py` tests each numerical claim above on dense grids, and (G) itself on 20 million random points (smallest value of the difference divided by a: 0.129).

@@ -18,10 +18,11 @@ Read `f5_all_m/PROOF_ASSEMBLY.md`. It gives the whole chain of the argument, say
 
 | Method | Classes |
 |---|---|
-| Exact rational certificates | 27 |
-| Hand lemma on a square that is middle twice (S3) | 3 |
+| N28, a hand lemma on sizes and tilts | 27 |
+| N29, the 2 × 2 skeleton: a hand lemma near the axes and linear programs on 640 cells of tilts | 18 |
+| Order lemmas and the one-middle theorem | 12 |
 | Theorem on exactly one middle square | 7 |
-| Order lemmas, the one-middle theorem, the skeleton lemma, and linear programs on cells of tilts | 30 |
+| Hand lemma on a square that is middle twice (S3) | 3 |
 
 ## Main documents
 
@@ -36,10 +37,11 @@ In `f5_all_m/`:
 | `LEMMAS_wedge.md` | N22–N26, the wedge |
 | `LEMMAS_one_middle.md` | exactly one middle square |
 | `LEMMAS_skeleton.md` | N27, tilts close to the axes |
+| `LEMMAS_core.md` | N28 and N29, the two shapes that close 45 classes |
 | `F5_REDUCTION.md` | working document with N12–N18 and the history of the reduction |
 | `ONE_TILT_hand_proof.md` | hand proof when only one square is tilted |
 
-The folders `size_certificates`, `order_check`, `wedge_check`, `one_middle_check` and `skeleton_check` hold the programs and their logs.
+The folders `core_check`, `order_check`, `wedge_check` and `one_middle_check` hold the programs and their logs. `size_certificates` and `skeleton_check` belong to a longer second route for the same 45 classes, kept as a cross-check.
 
 In the main folder, from earlier work:
 
@@ -53,18 +55,18 @@ In the main folder, from earlier work:
 
 ## What is not exact
 
-- The 27 certificates in `size_certificates` use exact fractions.
+- The constants of N28 and the 27 certificates in `size_certificates` are checked with exact fractions.
 - The other computer checks in `f5_all_m` use double precision with a safety margin, not exact arithmetic.
-- The rows of the linear programs were compared with 6,652 real layouts. These come from 18 of the 30 classes with several middle squares. No layouts were found for the other 12.
+- The rows of the linear programs for N29 were compared with 5,562 real layouts. The programs for one middle square were not compared with real layouts row by row.
 
 ## Running the checks
 
 Needed: Python 3 with NumPy and SciPy, and a C++ compiler. Each check folder that needs more than one command has its own `README.md`.
 
 ```
-cd f5_all_m/size_certificates && python3 size_cert.py 0 0,1,3,4
+cd f5_all_m/core_check && python3 k_exact.py && python3 run.py
 cd f5_all_m/wedge_check && python3 smallbox.py
-cd f5_all_m/skeleton_check && python3 lem2.py
+cd f5_all_m/one_middle_check   # see README.md there
 ```
 
 The certificates for `F5_PROOF.md` are run with `sh code/g4/run_all_m0145.sh`. This takes several days on one core.
@@ -91,4 +93,4 @@ CC BY 4.0, see `LICENSE`.
 
 - **시작점:** `f5_all_m/PROOF_ASSEMBLY.md`에 전체 흐름, 각 부분의 근거, 알려진 약점, 검토 순서가 있습니다.
 - **방법:** 정사각형 쌍마다 x축이나 y축으로 순서를 정해 그래프를 만듭니다. 합이 2를 넘는다면 67가지 유형 중 하나여야 하고, 그 유형을 하나씩 닫습니다.
-- **정확하지 않은 부분:** 27가지 유형은 유리수로 정확히 계산했습니다. `f5_all_m`의 나머지 컴퓨터 검사는 여유를 둔 배정밀도 계산입니다.
+- **정확하지 않은 부분:** 27가지 유형을 닫는 N28의 상수는 유리수로 정확히 확인했습니다. `f5_all_m`의 나머지 컴퓨터 검사는 여유를 둔 배정밀도 계산입니다.

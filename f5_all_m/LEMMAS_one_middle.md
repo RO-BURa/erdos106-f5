@@ -1,6 +1,6 @@
 # Exactly one middle square: total ≤ 2
 
-Prepared by AI Assistant, 2026-12-24. Hand proofs with computer-assisted steps (padded double precision, not exact). No outside review. **f(5) ≤ 2 is not proved here:** classes with two or three middle squares are still open.
+Prepared by AI Assistant, 2026-12-24. Hand proofs with computer-assisted steps (padded double precision, not exact). No outside review. This file covers one middle square; see `PROOF_ASSEMBLY.md` for the whole argument.
 
 Used: N6 (`LEMMAS_push.md`), N12–N14, N17, N18 (`F5_REDUCTION.md`), N19–N21 (`LEMMAS_order.md`), the wedge theorem (`LEMMAS_wedge.md`), the Corner Lemma.
 
@@ -25,7 +25,7 @@ If B is below P, L1 gives b ≤ Y + s − βT, so
 
 ## 2. D and E are never pushed sideways
 
-Suppose D is blocked. By N17 it lies to the right of P's upper left edge, δ = d − Y1 ∈ (0, q], and
+Suppose D is blocked. By N17 it lies to the right of P's upper right edge, δ = d − Y1 ∈ (0, q], and
 
   L ≥ X0 + c + δT − η, (2)
 

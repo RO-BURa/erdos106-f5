@@ -256,8 +256,8 @@ Classes 15, 18 and 57 are closed by S3 by hand (P is the middle of two disjoint 
 |---|---|---|
 | one middle square | 7 | position settled (N17), size and slope conditions left |
 | two middles on different axes | 12 | main type and its mirror images have a position proof if the needed edges are present (N15, N16) |
-| two middles on the same axis | 7 | open |
-| three middles | 11 | open |
+| two middles on the same axis | 7 | closed later by N29 (`LEMMAS_core.md`) |
+| three middles | 11 | closed later by N29 (`LEMMAS_core.md`) |
 
 Of the 30 classes with two or three middles, 18 can occur with every triple above 1 and 12 seem impossible (6.3).
 

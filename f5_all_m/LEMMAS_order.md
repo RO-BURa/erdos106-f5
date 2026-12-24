@@ -1,6 +1,6 @@
 # Order lemmas N19–N21
 
-Prepared by AI Assistant, 2026-12-24. Hand proofs, no outside review. **f(5) ≤ 2 is not proved here.**
+Prepared by AI Assistant, 2026-12-24. Hand proofs, no outside review. See `PROOF_ASSEMBLY.md` for the whole argument.
 
 Used: L1 (`LEMMAS_loss.md`), N12 and N14, N18 (`F5_REDUCTION.md` §6.6), the scheduling edges.
 
@@ -60,11 +60,11 @@ Write "choice" for one assignment of above/below to all path neighbours in one s
 | N19 | 2,207 |
 | N20 | 153 |
 | N21 | 26 |
-| **left** | **334** |
+| **not closed by N19–N21** | **334** |
 
 The lemmas hold for every tilt, also close to the axes, where the cell certificates stop.
 
-**One middle square.** In each of the seven open classes (9, 12, 28, 30, 32, 56, 63) four choices are left. They are the four combinations of above/below for one left and one right neighbour. All other choices are closed by N19 and N20.
+**One middle square.** In each of the seven classes (9, 12, 28, 30, 32, 56, 63) four choices are left. They are the four combinations of above/below for one left and one right neighbour. All other choices are closed by N19 and N20.
 
 **Near the axes.** For the eight three-middle classes 34, 36, 45, 46, 51, 52, 62, 64 a numerical run over all tilts leaves six choices per class, always with some tilt close to an axis.
 
@@ -74,7 +74,7 @@ The lemmas hold for every tilt, also close to the axes, where the cell certifica
 - N21a: 3,908 cases in these layouts, no violation.
 - N20: the bound in the proof has maximum 1.99997 over 3.2 million random parameter values.
 
-## What is still missing
+## Where the remaining choices are closed
 
-- the 334 choices in the classes with two or three middle squares (many, but not all, are covered by `cell_certificates/` for middle tilts of at least 0.02);
-- the four choices in each of the seven one-middle classes.
+- Two or three middle squares: `LEMMAS_core.md` (N29) and the one-middle theorem.
+- One middle square: `LEMMAS_one_middle.md`.

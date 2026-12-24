@@ -1,0 +1,17 @@
+ 0 ABP ABQ RBP SBQ  zones 1 0 mids 2 choices 16 LPs 14782 cells<2 77 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 2
+ 1 AAP ABQ RBP SBQ  zones 1 0 mids 2 choices 16 LPs 32116 cells<2 87 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 4
+ 2 ABP AAQ RBP SBQ  zones 0 0 mids 2 choices 16 LPs 1 cells<2 1 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
+ 3 AAP AAQ RBP SBQ  zones 1 0 mids 2 choices 16 LPs 21670 cells<2 78 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 3
+ 4 ABP ABQ RAP SBQ  zones 1 0 mids 2 choices 16 LPs 26515 cells<2 59 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 4
+ 5 AAP ABQ RAP SBQ  zones 1 0 mids 2 choices 16 LPs 5069 cells<2 39 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 1
+ 6 ABP AAQ RAP SBQ  zones 1 0 mids 2 choices 16 LPs 24 cells<2 12 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
+ 7 AAP AAQ RAP SBQ  zones 1 0 mids 2 choices 16 LPs 30324 cells<2 62 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 4
+ 8 ABP ABQ RBP SAQ  zones 1 0 mids 2 choices 16 LPs 28 cells<2 14 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
+ 9 AAP ABQ RBP SAQ  zones 1 0 mids 2 choices 16 LPs 32 cells<2 16 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
+10 ABP AAQ RBP SAQ  zones 0 0 mids 2 choices 16 LPs 1 cells<2 1 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
+11 AAP AAQ RBP SAQ  zones 1 0 mids 2 choices 16 LPs 28 cells<2 14 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
+12 ABP ABQ RAP SAQ  zones 1 0 mids 2 choices 16 LPs 17032 cells<2 54 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 3
+13 AAP ABQ RAP SAQ  zones 1 0 mids 2 choices 16 LPs 28379 cells<2 67 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 4
+14 ABP AAQ RAP SAQ  zones 0 0 mids 2 choices 16 LPs 1 cells<2 1 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
+15 AAP AAQ RAP SAQ  zones 1 0 mids 2 choices 16 LPs 17200 cells<2 58 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 2
+cells 640, all closed: True
