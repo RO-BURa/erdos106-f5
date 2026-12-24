@@ -1,8 +1,8 @@
 # N28 and N29: two shapes that close 45 of the 67 classes
 
-Prepared by AI Assistant, 2026-12-24. N28 is a hand proof. N29 is computer-assisted, with exact fractions. Neither has had an outside review.
+Prepared by AI Assistant, 2026-12-24. Both are hand proofs, and both are proved in Lean.
 
-Used: S1, S7, S8 (`LEMMAS_schedule.md`), L3 (`LEMMAS_loss.md`), N12 and N18 (`F5_REDUCTION.md`), N27 (`LEMMAS_skeleton.md`).
+Used: S1, S7, S8 (`LEMMAS_schedule.md`), L3 (`LEMMAS_loss.md`), N12, N14 and N18 (`F5_REDUCTION.md`).
 
 Both statements also hold for all images under the symmetries of the square, and with all edges of one axis reversed.
 
@@ -55,16 +55,49 @@ In every case total ≤ 2, a contradiction. ∎
 
 **N29.** Let A → P → R and A → Q → S be paths on one axis, and let P → Q and R → S be edges on the other axis. Then total ≤ 2, for all sizes and tilts.
 
-This is N27 without the condition on the tilts. No edge for the pairs AR, AS, PS and QR is used.
+This is a hand proof. It is also proved in Lean (`../lean/F5/N29.lean`), including the neighbour inequalities.
 
-*Proof, computer-assisted.* Assume total > 2. By N12, A and R are each strictly above or below P, and A and S are each strictly above or below Q. That gives 16 choices. If the tilts of P and Q lie in the corner of N27 for that choice, N27 applies. The other tilts in [0, π/2]² are covered by cells. On each cell a linear program with these rows has a bound below 2:
+*Proof.* Assume total > 2. The first axis is x. Write h_P = u_P − 1 and h_Q = u_Q − 1, and let X_P, X_Q be the left gaps of P and Q.
 
-- the six edges, the unit square, the pair bounds with φ, and "every three sides sum to more than 1";
-- N18 and L1 for the four neighbour pairs;
-- when needed, a case split over the separating lines of any of the ten pairs. This uses only that the squares are disjoint.
+**Overlaps.** Let β_R = r − (right gap of P) and β_S = s − (right gap of Q). The edges give β_R ≤ p·h_P, β_S ≤ q·h_Q, a ≤ X_P + p·h_P and a ≤ X_Q + q·h_Q. Adding up the widths, total > 2 gives
 
-Tilts are given by tan(t/2), so all coefficients are rational. There are 1,091 cells, and none is open. The case splits end in 172,214 linear programs, and each bound is checked with exact fractions (`core_check/skelexact.py`, about five minutes). An earlier program in double precision, written separately, closed the same statement. ∎
+- (1) β_R + β_S is greater than a, p·h_P and q·h_Q;
+- (2) a + p + r ≤ 1 + β_R and a + q + s ≤ 1 + β_S.
 
-**What it closes in the list of 67 classes.** Exactly the 18 classes 2, 5, 23, 25, 27, 34, 36, 43, 45, 46, 47, 51, 52, 53, 54, 62, 64, 65. Before, these needed 246 separate choices and 30,091 cells (`second_route/skeleton_check/`), which remain as a second route.
+Put D = 1 − r − s and K = 1 − p − q. Both are ≥ 0, and total > 2 says D + K < a. The bottom gaps satisfy Y_P ≤ K and Y_R ≤ D.
 
-**Check.** 5,562 of the 6,652 real layouts contain the skeleton. On 600 of them, with random cells around them, no row and no case split was violated (`core_check/rowtest29.py`).
+**Neighbour inequalities.** Let (c, n) be the cosine and sine of P's tilt, y the height of P's right vertex, F = 0.3003. By N12, N14, N18 and L1, R is above or below P, and
+
+- above: cβ_R ≤ n(Y_R + F·r − y) and n(r + y) + cβ_R ≤ n;
+- below: nβ_R ≤ c(y − top of R's box + F·r) and cr + nβ_R ≤ cy.
+
+The first inequality of each pair is N18 with the slope of P's edge: the point of that edge at x = 1 − r is higher than the right vertex by β_R·c/n. The same holds for Q and S.
+
+**Case 1: R below P, S above Q.** With n, c for P and n′ = cos t_Q, c′ = sin t_Q the exact inequalities give β_R·n/c ≤ K + pn − r and β_S·n′/c′ ≤ K + qn′ − s. Moreover β_R(1 − n/c) ≤ p(1 − n), because (c + n − 1)(c − n) ≤ c(1 − n), and the same for β_S. Add: β_R + β_S ≤ 2K + p + q − r − s = K + D < a, against (1).
+
+**Case 2: R above P, S below Q.** Here cβ_R ≤ n(D + F·r − pn), and the same for β_S with n′ = cos t_Q. Put x = D + F(r − p) and x′ = D + F(s − q). Then x, x′ ≤ D + K < a, and x + x′ ≤ (2 − F)(D + K) < 1.7a. Let m = β_R + β_S.
+
+- If n ≥ F, eliminate p with β_R ≤ p·h: β_R(hc + n(n − F)) ≤ hn·x, so β_R ≤ 0.58x.
+- If n < F, use x ≤ m and p·h ≤ m: hc·β_R ≤ (nh + n(F − n))m, so β_R ≤ 0.4m.
+
+The same holds for β_S. In each of the four combinations β_R + β_S < m, a contradiction.
+
+**Case 3: both above.** Let now (c′, n′) = (cos t_Q, sin t_Q) and u′ = c′ + n′. S above Q gives c′β_S ≤ n′(K − s + qc′).
+
+- From L3 for Q and R, r ≤ 1 − q(1 + c′n′)/u′. With (2) for S and the bound for β_S, total > 2 becomes q < n′a + c′p.
+- From (2) for R, in the same way, u′β_R > n′p + c′a − n′c′q.
+
+Insert the first in the second:
+
+  **u′β_R > n′³p + c′³a.** (3)
+
+Also cβ_R ≤ n(a + (F − n)p), β_R ≤ p·h, and c′(p·h − β_R) < n′a, where h = h_P.
+
+- *n′³ + c′³(n − F) ≥ 0.* Eliminate a, then use β_R ≤ p·h: n′³ + c′³(hc/n + n − F) < h·u′. But hc/n + n − F ≥ 0.693 + 0.11h and h ≤ 0.41422, and n′³ + 0.7385c′³ ≥ 0.41422(n′ + c′). Contradiction.
+- *n′³ + c′³(n − F) < 0.* Then n < F and v = n′/c′ < 0.7. Bound a from above by (3) and from below by the other two inequalities. What is left is ((1 + v)(1 + v²)(n − n²/2) − v³)(v + n) > (0.6965 + 0.35n)n, which is false for v³ + n ≤ F.
+
+**Both below** is the mirror image of case 3. ∎
+
+The one- and two-variable inequalities are proved in `../lean/F5/Poly.lean`.
+
+**What it closes in the list of 67 classes.** Exactly the 18 classes 2, 5, 23, 25, 27, 34, 36, 43, 45, 46, 47, 51, 52, 53, 54, 62, 64, 65. Two computer proofs of these classes are kept in `second_route/`.

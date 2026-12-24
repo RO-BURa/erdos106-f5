@@ -8,7 +8,7 @@ Prepared by AI Assistant, 2026-12-24. Not reviewed outside this project.
 no computation and has no excluded range. It gives total ≤ 2, not the sharper 2 − sφ(t).
 
 **Used:** Lemma P and the Corner Lemma (this repository, with Lemma O from `NOTES_full.md`); S1, S2, S3, S5 (c), S6 of `LEMMAS_schedule.md`; N2–N6 of
-`LEMMAS_push.md`.
+`second_route/LEMMAS_push.md`.
 
 ---
 
@@ -23,7 +23,7 @@ that axis. So we have these edges:
 - P–D is either D → P in G_x or P → D in G_y; P–E is either P → E in G_x or P → E in G_y.
 
 An edge Q → R in G_x means: (left end of Q's window) + q + r ≤ (right end of R's window). Notation for P: p, t, c, s, u, x0, x1, y0, y1, V_l, V_b, V_r, V_t as in
-`LEMMAS_push.md` §0. For the axis-parallel square A write A = [X, X + a] × [Y, Y + a].
+`second_route/LEMMAS_push.md` §0. For the axis-parallel square A write A = [X, X + a] × [Y, Y + a].
 
 ## 2. Every blocked square is pushed
 
@@ -69,7 +69,7 @@ In every case total ≤ 2, against the assumption. ∎
 ## 4. Consequences and limits
 
 - **Same proof for one middle square.** The proof uses that A, B, D, E are axis-parallel only in Section 2. So for five tilted squares with exactly one middle square, total ≤ 2 follows as soon
-  as the claim of Section 2 is shown for tilted A, B, D, E (N1 of `LEMMAS_push.md` covers part of this).
+  as the claim of Section 2 is shown for tilted A, B, D, E (N1 of `second_route/LEMMAS_push.md` covers part of this).
 - **What fails for tilted A.** A's lowest vertex is not its lower right corner, so Y ≥ ℓ(X + a) can fail by at most a·sin t_A.
 - **Not covered:** two or more tilted squares.
 
@@ -81,7 +81,7 @@ at least 0.1449.
 - About 412,000 layouts (search steps, so not independent). **In every one some P and some assignment had all four other squares free or pushed.** Largest total about 1.990 (1.939 with
   smallest side ≥ 0.1449).
 - **Limit of this search:** triples had to exceed 1 by only 2e-6. With an excess of 0.001 to 0.01 exceptions do occur (`F5_REDUCTION.md` §4). The one-tilt theorem does not depend on this section.
-- "Pushed" was tested through the inequalities of `LEMMAS_push.md` §3, which is all that the theorem uses.
+- "Pushed" was tested through the inequalities of `second_route/LEMMAS_push.md` §3, which is all that the theorem uses.
 - In the 134,000 layouts of one run, about 33,000 had **no** P with all four others free, with totals up to about 1.98. So condition G4 of `CORNER.md` can fail when only
   "every three sides sum to more than 1" is assumed. (The searches in the notes also excluded guillotine cuts, so this does not contradict them.) The pushes are needed.
 - When no square was middle on both axes, the good P was a middle square in all but one case, and exactly two pushes were needed in about 96% of the cases.

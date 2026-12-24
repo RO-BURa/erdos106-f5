@@ -1,28 +1,10 @@
-# Five shapes are enough: N30 and the covering lemma
+# Five shapes are enough: the covering lemma
 
-Prepared by AI Assistant, 2026-12-24. The covering lemma is a hand proof, also checked by a program. N30 collects results of other files. No outside review.
+Prepared by AI Assistant, 2026-12-24. Hand proof, also checked by a program and in Lean. No outside review.
 
-Used: S3–S6 (`LEMMAS_schedule.md`), N12–N14 and N18 (`F5_REDUCTION.md`), N20 (`LEMMAS_order.md`), the wedge theorem and the one-middle theorem.
+Used: S2–S6 (`LEMMAS_schedule.md`).
 
-With this file the list of 67 classes is no longer needed.
-
-## N30
-
-**N30.** Let A → P → B and D → E be edges on one axis, and A → D, B → E, P → D edges on the other axis. Then total ≤ 2. The same holds for all images under the symmetries of the square, in particular with P → E instead of P → D.
-
-*Proof.* Let the first axis be x. Assume total > 2, so S3 and S4 exclude their graphs. The pair P, E also has an edge:
-
-- *E → P on x:* D → E → P → B is a path of four squares, against S4.
-- *E → P on y:* E → P → D and A → P → B use disjoint pairs, against S3.
-- *P → E on y:* this is **kind I** of `LEMMAS_one_middle.md`.
-- *P → E on x, E above P:* this is **kind II**.
-- *P → E on x, E below P, B below P:* total ≤ 2 by N20 with the right neighbours B, E and the y-edge P → D.
-- *P → E on x, E below P, B above P:* impossible. Let v be the height of the right vertex of P, and for a square q let Y_q, W_q be the bottom and the width of its box. N18 gives Y_E + e ≤ v ≤ Y_B + W_B − b, and B → E gives Y_B + b ≤ Y_E + W_E − e. Since W_q − q < q, this is a contradiction.
-
-In kinds I and II the one-middle theorem applies. Its proof uses these edges only. Two points of N17, which it quotes, were stated with more:
-
-- The edge A → B is not needed. The path gives a + X_A ≤ x0 + p(u − 1) and b + X_B ≤ x1 + p(u − 1), so a + b + X_A + X_B ≤ 1 − p(2 − u) < 1.
-- "P is the only middle square" is used only to get the edges from S6. ∎
+The shapes S3 and S4 are in `LEMMAS_schedule.md`, N28 and N29 in `LEMMAS_core.md`, and N30 in `LEMMAS_column.md`. **N30** means: A → P → B and D → E on one axis, and A → D, B → E, P → D on the other axis.
 
 ## The covering lemma
 
@@ -54,4 +36,4 @@ By S2 there is a middle square. By S5 there are, up to exchanging the axes, four
 - *LT, RT.* P is the only other B, so P → Q → LT on y. RT is the only R and LT → P, LT → P′ on x. If Q → P′ on x: RT ← P′ ← LT and RT ← P′ ← Q on x, and P → Q → LT on y: N28. If Q → P′ on y: P → Q → LT and P → Q → P′ on y, and LT → P′ → RT on x: N28.
 - *LT, RB.* Here P → RB, P′ → RB and LT → P′ on x, and Q → LT on y. If Q → P on x: RB ← P ← Q, RB ← P′ ← LT on x, and P → P′, Q → LT on y: N29. If P → Q on y, the two arguments of the last item apply with RB in place of RT: N28. ∎
 
-**Check.** `core_check/four_shapes.py` goes through all 4¹⁰ graphs without using any list. Of the 553,968 acyclic ones, 484,608 contain S4, 17,520 of the others contain S3, and the remaining 51,840 split into 19,200 with N28, 15,360 with N29 and 17,280 with N30. None is left over.
+**Check.** `core_check/four_shapes.py` goes through all 4¹⁰ graphs without using any list. Of the 516,720 acyclic ones, 447,360 contain S4, 17,520 of the others contain S3, and the remaining 51,840 split into 19,200 with N28, 15,360 with N29 and 17,280 with N30. None is left over. The lemma, with only 3-cycles excluded, is also proved in Lean (`lean/F5/Covering.lean`).

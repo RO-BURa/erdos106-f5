@@ -166,3 +166,15 @@ and their slopes are −2s and 2c. So ρ_t(α) ≥ 1/u(t) + 2σ_t|α − a_t|. �
 - **L5 (중앙 정사각형):** 노트에 남아 있던 삼각형 조건이 필요 없어요.
 - **L6 (통합 짝 보조정리):** 같은 방향, 반대 방향, 아무 각도나 식 하나로 돼요. 노트의 두 정리가 특수한 경우로 나와요.
 - **한계:** 이것만으로는 m > 0.1449를 닫지 못해요. 7절의 적용은 아직 돌려 보지 않았어요.
+
+---
+
+## Lemma P: a shorter proof [proved, also in Lean]
+
+Let a line with normal (a, b), a, b ≥ 0, separate square 1 (below) from square 2 (above). Let s₁, s₂ be the sides, (Xᵢ, Yᵢ) the box corners, and Kᵢ = 1 + φᵢ.
+
+- Average the right and the top vertex of square 1 with weights sin t₁/u₁ and cos t₁/u₁, and the bottom and the left vertex of square 2 as in L1:
+  aX₁ + bY₁ + (a + b)s₁K₁ ≤ aX₂ + bY₂ + (a + b)s₂(u₂ − K₂).
+- Suppose "1 before 2" fails on both axes: X₂ + s₂u₂ < X₁ + s₁ + s₂, and the same for Y. Add these with weights a and b, and use the line above: s₁K₁ + s₂K₂ < s₁ + s₂.
+
+This is false because Kᵢ ≥ 1. The other signs of a and b follow by reflection. ∎

@@ -1,0 +1,31 @@
+N25, T<=1: closed, 167 boxes
+N25, T>=1: closed, 1955 boxes
+one middle, D at the top, E 1: closed, 5081 boxes
+one middle, D at the top, E 2: closed, 2469 boxes
+one middle, D at the edge: closed, 117 boxes
+one middle, D at the side: closed, 25 boxes
+N31, last inequality: closed, 333 boxes
+all closed, 10147 boxes, exact fractions
+step 3, S<=C: closed, 15 intervals
+step 3, S>=C: closed, 25 intervals
+step 4 (ii) and g>0.1: closed, 487 intervals
+step 4 (i): closed, 35 intervals
+N23 constants: ok
+N23 (B): closed, 1459 intervals
+T=0.52 inside: ok
+N23 step 3, s<=0.15: closed, 15 intervals
+N23 step 3, 2sB>1: closed, 3 intervals
+N23 step 3, 2sB>=0: closed, 21 intervals
+N23 step 3, omega/(tau delta)>=3: closed, 13 intervals
+N23 step 3, s<=0.15, x<0.3: ok
+N23 step 3, omega/tau>=1.04 for x<=0.33: closed, 13 intervals
+N23 step 3, x<0.33: closed, 3 intervals
+N23 step 3, vertex: ok
+N23 step 3, f>=0.037: closed, 285 intervals
+N23 step 3, y: closed, 5 intervals
+N23 step 5, 2k-4.02 phi: closed, 13 intervals
+N23 step 4: ok
+N24: ok
+N27: ok
+N27, the four quotients are below 1: ok
+N27, R below and S above: ok

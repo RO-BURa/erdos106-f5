@@ -190,7 +190,7 @@ Then
 
 ## 10. S10–S12: replaced by the push theorem
 
-S10 (two raised squares), S11 and S12 (one raised square) are special cases of the push theorem in `LEMMAS_push.md`, which has the proofs. It needs no
+S10 (two raised squares), S11 and S12 (one raised square) are special cases of the push theorem in `second_route/LEMMAS_push.md`, which has the proofs. It needs no
 scheduling graph and holds for any P with side at most 1/2.
 
 ---
@@ -219,5 +219,5 @@ scheduling graph and holds for any P with side at most 1/2.
 - **S7:** 가운데 정사각형은 양쪽 벽에서 떨어져 있어서, 어느 짝과도 손실이 더 생겨요.
 - **S8:** 가운데 정사각형 둘이 이어져 있으면 합 ≤ 2 + p(u − 1) − p′(2 − u′)예요.
 - **S9 (세로 줄 보조정리):** A가 P 위에 얹혀 있고 D가 그 위에 있으면, P의 높이만큼 a + d가 줄어요. m 조건이 없어요.
-- **S10–S12:** `LEMMAS_push.md`의 정리 하나로 합쳤어요.
+- **S10–S12:** `second_route/LEMMAS_push.md`의 정리 하나로 합쳤어요.
 - **남은 것:** 67가지 중 30가지가 수치로 닫히고 37가지가 남아요.

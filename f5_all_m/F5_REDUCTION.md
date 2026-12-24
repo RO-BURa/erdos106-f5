@@ -2,7 +2,7 @@
 
 Prepared by AI Assistant, 2026-12-24. **Working document.** It started as a conditional result with one open statement (Z). The route through the 67 classes (§6) no longer needs (Z). See `PROOF_ASSEMBLY.md` for the current state: a candidate proof without outside review.
 
-Used: S3 of `LEMMAS_schedule.md`; the Corner Lemma of `CORNER.md`; N8 of `LEMMAS_push.md`; Lemma P.
+Used: S3 of `LEMMAS_schedule.md`; the Corner Lemma of `CORNER.md`; N8 of `second_route/LEMMAS_push.md`; Lemma P.
 
 ## 1. The three closing lemmas
 
@@ -72,7 +72,7 @@ explored from many sides, but not exhaustively.
 
 ### Status of the wedge case
 
-For wedges the condition of N8 follows from simple size and slope conditions (N9–N11 in `LEMMAS_push.md` §7.2, hand proofs). They covered 26,309 of 26,310 sampled wedges. So in (Z) the case (W) can be read as follows:
+For wedges the condition of N8 follows from simple size and slope conditions (N9–N11 in `second_route/LEMMAS_push.md` §7.2, hand proofs). They covered 26,309 of 26,310 sampled wedges. So in (Z) the case (W) can be read as follows:
 
 > **(W′)** After a symmetry, P lies below A and B; D is beyond A, E is beyond B; A → P → B and D → E are scheduled on the x-axis; a ≥ x0 and b ≥ x1. For each side the line is of type + with (upper side) ≤ 2√2·(lower side), or of
 > type − with a·cos θ ≤ d(1 + φ_D). The slopes allow a λ with g(λ) ≥ 0.
@@ -159,7 +159,7 @@ would give a horizontal separating line. If the y-component were positive, the s
 
 *Proof.* Suppose A is above M1 and B is to the right of M2. Let X_i, Y_i be the left and bottom ends of the box of M_i, and put α = a − X_1, β = b − Y_2. By N12, 0 < α ≤ m1(u1 − 1) and 0 < β ≤ m2(u2 − 1). So t1, t2 > 0.
 
-*Two inequalities.* By N14 a line ℓ of slope ≥ 0 has M1 below it and A above it. L1 gives a + ℓ(a) ≤ 1. As in §3 of `LEMMAS_push.md`, ℓ(a) ≥ Y_1 + m1c1 + αT1. The edges give Y_1 ≥ Y_2 + m2 + m1(1 − u1) and Y_2 = b − β. Hence
+*Two inequalities.* By N14 a line ℓ of slope ≥ 0 has M1 below it and A above it. L1 gives a + ℓ(a) ≤ 1. As in §3 of `second_route/LEMMAS_push.md`, ℓ(a) ≥ Y_1 + m1c1 + αT1. The edges give Y_1 ≥ Y_2 + m2 + m1(1 − u1) and Y_2 = b − β. Hence
 
   (I) a + b + m2 + m1(1 − s1) + αT1 − β ≤ 1.
 
@@ -205,9 +205,9 @@ y-graph. (Every three sides sum to more than 1, because total > 2.) Then one of 
 4. **D is below P** (or E is). Then a + d is reduced by P, and total ≤ 2 − p(1 − c) + δ (mirror image: total ≤ 2 − p(1 − s) + δ).
 5. **Exactly one of A, B is above P and the other three squares are free.** This is N6 with an error δ.
 
-Here δ is the error of the pair inequality used (§7 of `LEMMAS_push.md`): δ = 0 whenever one of the conditions of N1 holds. So for one middle square only size and slope conditions are left, for any tilts of all five squares.
+Here δ is the error of the pair inequality used (§7 of `second_route/LEMMAS_push.md`): δ = 0 whenever one of the conditions of N1 holds. So for one middle square only size and slope conditions are left, for any tilts of all five squares.
 
-*Proof.* Write c, s, u, T for P's tilt and x0, y0, y1 for its gaps, as in `LEMMAS_push.md` §0.
+*Proof.* Write c, s, u, T for P's tilt and x0, y0, y1 for its gaps, as in `second_route/LEMMAS_push.md` §0.
 
 *A and B.* By N12 each is above or below P. If A is below P, the mirrored N14 gives a normal pointing to LB, so A is free by Lemma R. The same holds for B.
 
@@ -317,17 +317,17 @@ So a counterexample in one of these classes needs a middle square within 0.02 of
 
 ### 6.7 Order lemmas: 2,386 of 2,720 position choices closed by hand [proved]
 
-`LEMMAS_order.md` proves N19 (heights cannot run in a cycle), N20 (two neighbours on the same side) and N21 (neighbours on opposite sides: b + r ≤ 1 − m/u). They hold for all tilts. In the 30 classes with two or three middle squares they close 2,386 of the 2,720 choices of above/below, and 334 are left. In the seven open one-middle classes four choices each are left.
+`second_route/LEMMAS_order.md` proves N19 (heights cannot run in a cycle), N20 (two neighbours on the same side) and N21 (neighbours on opposite sides: b + r ≤ 1 − m/u). They hold for all tilts. In the 30 classes with two or three middle squares they close 2,386 of the 2,720 choices of above/below, and 334 are left. In the seven open one-middle classes four choices each are left.
 
 ### 6.8 The wedge is closed [proved, computer-assisted]
 
-`LEMMAS_wedge.md` proves: **if P is in wedge position (A → P → B on the x-axis, A and B above P, A → D, B → E, D → E), then total ≤ 2 for all sizes and all tilts.** N22–N24 are hand proofs. N25 and N26 use small interval checks (137 and 1,873 boxes, and 7,912 cells) in padded double precision.
+`second_route/LEMMAS_wedge.md` proves: **if P is in wedge position (A → P → B on the x-axis, A and B above P, A → D, B → E, D → E), then total ≤ 2 for all sizes and all tilts.** N22–N24 are hand proofs. N25 and N26 use small interval checks (137 and 1,873 boxes, and 7,912 cells) in padded double precision.
 
 In each of the seven classes with one middle square this closes one of the four position types of 6.7.
 
 ### 6.9 Exactly one middle square: closed [proved, computer-assisted]
 
-`LEMMAS_one_middle.md` proves: **if exactly one square is middle, then total ≤ 2.** D and E are never pushed sideways, so they are free. The Corner Lemma, N6 and the wedge theorem then cover everything except one pair error, which is excluded by hand and by small cell and box checks.
+`second_route/LEMMAS_one_middle.md` proves: **if exactly one square is middle, then total ≤ 2.** D and E are never pushed sideways, so they are free. The Corner Lemma, N6 and the wedge theorem then cover everything except one pair error, which is excluded by hand and by small cell and box checks.
 
 ### 6.10 Several middle squares: closed [proof candidate, computer-assisted]
 
@@ -360,9 +360,9 @@ Everything else in the reduction has a hand proof, but no outside review. It rel
 - **N17 (손 증명):** 가운데가 하나인 유형은 다섯 개가 다 기울어도 자리 문제가 모두 풀려요. 크기와 기울기 조건만 남아요.
 - **27가지 유형은 합 ≤ 2가 증명됐어요(컴퓨터 보조, 유리수로 정확히 검증).** S3으로 닫히는 3가지를 빼면 37가지가 남아요.
 - **새 결과 (6.6절, 컴퓨터 보조):** 가운데가 둘 또는 셋인 30가지 중 20가지는, 가운데 정사각형들의 기울기가 모두 축에서 0.02(약 1.15°) 이상 떨어져 있으면 합 ≤ 2예요. 가운데가 셋인 11가지는 전부 여기에 들어가요. 유리수 정확 검증이 아니라 여유를 둔 배정밀도 계산이에요.
-- **가운데가 정확히 하나인 유형은 전부 닫혔어요 (`LEMMAS_one_middle.md`, 컴퓨터 보조).** 남은 건 가운데가 둘·셋인 유형뿐이에요.
-- **쐐기 정리 (N22~N26, `LEMMAS_wedge.md`):** 쐐기 자리에 있으면 크기와 기울기에 상관없이 합 ≤ 2예요. 손 증명에 작은 구간 계산이 두 군데 들어가요. 가운데가 하나인 7가지 유형의 네 위치 중 하나가 닫혔어요.
-- **N19~N21 (손 증명, `LEMMAS_order.md`):** 가운데가 둘·셋인 30가지 유형의 위·아래 선택 2,720개 중 2,386개를 기울기와 상관없이 닫아요. 334개가 남아요.
+- **가운데가 정확히 하나인 유형은 전부 닫혔어요 (`second_route/LEMMAS_one_middle.md`, 컴퓨터 보조).** 남은 건 가운데가 둘·셋인 유형뿐이에요.
+- **쐐기 정리 (N22~N26, `second_route/LEMMAS_wedge.md`):** 쐐기 자리에 있으면 크기와 기울기에 상관없이 합 ≤ 2예요. 손 증명에 작은 구간 계산이 두 군데 들어가요. 가운데가 하나인 7가지 유형의 네 위치 중 하나가 닫혔어요.
+- **N19~N21 (손 증명, `second_route/LEMMAS_order.md`):** 가운데가 둘·셋인 30가지 유형의 위·아래 선택 2,720개 중 2,386개를 기울기와 상관없이 닫아요. 334개가 남아요.
 - **N18 (손 증명):** 이웃 정사각형이 기울어 있어도 쓸 수 있는 높이 부등식이에요.
 - **67가지 중 가능한 것(수치):** 39가지는 세 변의 합이 모두 1을 넘는 배치를 못 찾았어요. 가능한 28가지 중 22가지를 따로 뒤졌고, (Z)의 예외는 없었어요.
 - **두 갈래:** A와 R이 같은 쪽이면 쐐기, 반대쪽이면 "두 번 가운데"나 "비어 있음"이에요. 표본에서 거의 예외 없이 갈렸어요.
