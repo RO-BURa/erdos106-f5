@@ -40,4 +40,4 @@ The reflection y ↦ 1 − y exchanges P with Q and R with S. So β_S ≤ 0.1832
 
 The quotient of the first bound by the second is at most 0.446 (R above, S below), 0.689 (both below), 0.855 (both above) and 0.557 (R below, S above), for all p − r in [−2a, 2a]. So the two inequalities contradict each other, (2) holds, and (1) is false. ∎
 
-**Checks.** `skeleton_check/skel.py`: the estimate for β·cot τ held in 20,903 cases taken from real layouts; the constants above are recomputed there.
+**Checks.** `second_route/skeleton_check/skel.py`: the estimate for β·cot τ held in 20,903 cases taken from real layouts; the constants above are recomputed there.

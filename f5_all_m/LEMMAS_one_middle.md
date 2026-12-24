@@ -1,6 +1,6 @@
 # Exactly one middle square: total ≤ 2
 
-Prepared by AI Assistant, 2026-12-24. Hand proofs with computer-assisted steps (padded double precision, not exact). No outside review. This file covers one middle square; see `PROOF_ASSEMBLY.md` for the whole argument.
+Prepared by AI Assistant, 2026-12-24. Hand proofs with computer-assisted steps (exact fractions). No outside review. This file covers one middle square; see `PROOF_ASSEMBLY.md` for the whole argument.
 
 Used: N6 (`LEMMAS_push.md`), N12–N14, N17, N18 (`F5_REDUCTION.md`), N19–N21 (`LEMMAS_order.md`), the wedge theorem (`LEMMAS_wedge.md`), the Corner Lemma.
 
@@ -38,7 +38,7 @@ where η is the error of the pair D, E on the x-axis. If η ≤ 0, then L ≥ c 
 
 The mirror image covers "E pushed to the left, A below P" in kind I.
 
-**(b) All other cases** (lines leaning away from the wall; A below and B above; slopes ≥ 1). `pushcell.cpp` and `steepall.cpp` prove total < 2 for all tilts of P, the pushed square and its partner: 12 cases with 3,192 cells and 72 cases with 7,612 cells. For lines leaning away they use only the weak consequence dω ≤ X_E + κ_E of η > 0, which holds for every slope.
+**(b) All other cases** (lines leaning away from the wall; A below and B above; slopes ≥ 1): N32 in `LEMMAS_steep.md`, 112 cells checked with exact fractions.
 
 So D and E are free (in kind II, E is free by N14).
 
@@ -76,7 +76,7 @@ Adding the columns gives, with j = (1 − s)/c and α + β > q + L,
 
   a contradiction.
 
-**Slope ≥ 1.** η > 0 means d(1 + φ_D) < a cos θ_A + X_A, and the line runs along an edge of A or of D, so one of the two tilts is at least 45°. `steepcol.cpp` and `steepcol2.cpp` prove total < 2 for the two shapes: 3,750 and 3,178 cells.
+**Slope ≥ 1.** Impossible by N31 (`LEMMAS_steep.md`).
 
 **Line leaning away from the wall.** Let p = dφ_D. As in N23, m + d(1 + φ_D) ≤ U gives a > W + p, and with N18 for A
 
@@ -88,11 +88,11 @@ It suffices to refute this in the form (S), (M) of N25. The three ways in which 
 - *d ≤ X0:* d < a and d ≥ 1 − L.
 - *the edge bound:* d ≤ a(1 + 1/T) − j/T − L, and d ≥ 1 − L, so a ≥ 1/u.
 
-With L ≤ q/u (from N21a) these are compact systems in at most five variables after dividing by a. `columnbox.cpp` closes the four cases with 5,127, 2,547, 23 and 109 boxes. ∎
+With L ≤ q/u (from N21a) these are compact systems in at most five variables after dividing by a. `box_check/boxes_exact.py` closes the four cases with 5,081, 2,469, 117 and 25 boxes, with exact fractions. ∎
 
 ## Checks
 
 - `one2.cpp`: for fixed tilts, a linear program with all the facts above (free or pushed, every line type) had maximum total 2.00000 in every position.
 - `n28test.py`: 1.9 million random points of the reduced system of §4; the smallest relative slack was 0.239.
 - `slope1test.py`: the case T > 1, slope ≤ 1 of §4. The first version of that step was wrong (it did not use that E is free); 40 million random points test the corrected one.
-- While writing this, an unproved bound a ≥ q was found in the first version of `columnbox.cpp`. It was removed, and the boxes still close.
+- While writing this, an unproved bound a ≥ q was found in the first version of the box program. It was removed, and the boxes still close.

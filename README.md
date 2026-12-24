@@ -13,16 +13,16 @@ Read `f5_all_m/PROOF_ASSEMBLY.md`. It gives the whole chain of the argument, say
 ## Outline of the argument
 
 1. Every pair of squares can be scheduled on the x-axis or the y-axis. This gives two directed graphs on the five squares.
-2. If the total is more than 2, the graphs belong to one of 67 classes.
-3. The classes are closed as follows.
+2. These graphs always contain one of five small shapes.
+3. Each shape forces the total to be at most 2.
 
-| Method | Classes |
+| Shape | Proof |
 |---|---|
-| N28, a hand lemma on sizes and tilts | 27 |
-| N29, the 2 × 2 skeleton: a hand lemma near the axes and linear programs on 640 cells of tilts | 18 |
-| Order lemmas and the one-middle theorem | 12 |
-| Theorem on exactly one middle square | 7 |
-| Hand lemma on a square that is middle twice (S3) | 3 |
+| S4, a path of four squares | by hand |
+| S3, a square that is middle twice | by hand |
+| N28 | by hand |
+| N29, the 2 × 2 skeleton | by hand near the axes, linear programs on 1,091 cells of tilts elsewhere |
+| N30, one middle square with four partners | by hand with computer-checked steps |
 
 ## Main documents
 
@@ -31,17 +31,19 @@ In `f5_all_m/`:
 | File | Content |
 |---|---|
 | `PROOF_ASSEMBLY.md` | the whole argument, its status and its weak points |
-| `LEMMAS_schedule.md` | scheduling graphs and the list of classes |
+| `LEMMAS_schedule.md` | scheduling graphs, S1–S9 |
+| `LEMMAS_shapes.md` | five shapes are enough; N30 |
 | `LEMMAS_loss.md`, `LEMMAS_push.md` | loss and push inequalities |
 | `LEMMAS_order.md` | N19–N21, order lemmas |
 | `LEMMAS_wedge.md` | N22–N26, the wedge |
+| `LEMMAS_steep.md` | N31 and N32, steep lines and pushed squares |
 | `LEMMAS_one_middle.md` | exactly one middle square |
 | `LEMMAS_skeleton.md` | N27, tilts close to the axes |
-| `LEMMAS_core.md` | N28 and N29, the two shapes that close 45 classes |
+| `LEMMAS_core.md` | N28 and N29 |
 | `F5_REDUCTION.md` | working document with N12–N18 and the history of the reduction |
 | `ONE_TILT_hand_proof.md` | hand proof when only one square is tilted |
 
-The folders `core_check`, `order_check`, `wedge_check` and `one_middle_check` hold the programs and their logs. `size_certificates` and `skeleton_check` belong to a longer second route for the same 45 classes, kept as a cross-check.
+The folders `core_check`, `box_check`, `one_middle_check` and `wedge_check` hold the programs and their logs. `second_route` holds an earlier, longer version of the argument, kept as a cross-check.
 
 In the main folder, from earlier work:
 
@@ -53,20 +55,21 @@ In the main folder, from earlier work:
 | `NOTES_full.md` | full working notes, including failed attempts and the proof of Lemma P |
 | `code/`, `results/` | programs and logs for these files |
 
-## What is not exact
+## What the computer checks prove
 
-- The constants of N28 and the 27 certificates in `size_certificates` are checked with exact fractions.
-- The other computer checks in `f5_all_m` use double precision with a safety margin, not exact arithmetic.
-- The rows of the linear programs for N29 were compared with 5,562 real layouts. The programs for one middle square were not compared with real layouts row by row.
+- All cell and box checks used by the main argument are verified with exact fractions. Floating point only proposes multipliers and case splits.
+- The programs prove the inequalities that were put into them. Whether these inequalities follow from the geometry is shown by hand, and that part needs review.
+- Some constants in the hand proofs of N23, N24 and N27 were computed in double precision.
+- `F5_PROOF.md` is separate. Its certificates use floating point.
 
 ## Running the checks
 
-Needed: Python 3 with NumPy and SciPy, and a C++ compiler. Each check folder that needs more than one command has its own `README.md`.
+Needed: Python 3 with NumPy and SciPy. Start each line in the main folder. `skelexact.py` takes about five minutes on two cores, the rest seconds. Each check folder has its own `README.md`.
 
 ```
-cd f5_all_m/core_check && python3 k_exact.py && python3 run.py
-cd f5_all_m/wedge_check && python3 smallbox.py
-cd f5_all_m/one_middle_check   # see README.md there
+cd f5_all_m/core_check && python3 four_shapes.py && python3 k_exact.py && python3 skelexact.py
+cd f5_all_m/one_middle_check && python3 pushexact.py
+cd f5_all_m/box_check && python3 boxes_exact.py && python3 constants_exact.py
 ```
 
 The certificates for `F5_PROOF.md` are run with `sh code/g4/run_all_m0145.sh`. This takes several days on one core.
@@ -92,5 +95,5 @@ CC BY 4.0, see `LICENSE`.
 계산과 문서 작성에 AI Assistant를 사용했습니다.
 
 - **시작점:** `f5_all_m/PROOF_ASSEMBLY.md`에 전체 흐름, 각 부분의 근거, 알려진 약점, 검토 순서가 있습니다.
-- **방법:** 정사각형 쌍마다 x축이나 y축으로 순서를 정해 그래프를 만듭니다. 합이 2를 넘는다면 67가지 유형 중 하나여야 하고, 그 유형을 하나씩 닫습니다.
-- **정확하지 않은 부분:** 27가지 유형을 닫는 N28의 상수는 유리수로 정확히 확인했습니다. `f5_all_m`의 나머지 컴퓨터 검사는 여유를 둔 배정밀도 계산입니다.
+- **방법:** 정사각형 쌍마다 x축이나 y축으로 순서를 정해 그래프를 만듭니다. 이 그래프는 항상 다섯 가지 작은 모양 중 하나를 품고, 모양마다 합이 2 이하임을 보입니다.
+- **계산:** 다섯 모양 중 S3, S4, N28은 손 증명입니다. N29와 N30에는 컴퓨터 계산이 들어가며, 칸과 상자 검사는 모두 분수로 정확히 확인합니다. 계산에 넣은 부등식이 기하에서 나온다는 부분은 손 증명이고, 검토가 필요합니다.

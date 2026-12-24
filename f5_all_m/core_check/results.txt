@@ -1,17 +1,17 @@
- 0 ABP ABQ RBP SBQ  zones 1 0 mids 2 choices 16 LPs 14782 cells<2 77 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 2
- 1 AAP ABQ RBP SBQ  zones 1 0 mids 2 choices 16 LPs 32116 cells<2 87 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 4
- 2 ABP AAQ RBP SBQ  zones 0 0 mids 2 choices 16 LPs 1 cells<2 1 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
- 3 AAP AAQ RBP SBQ  zones 1 0 mids 2 choices 16 LPs 21670 cells<2 78 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 3
- 4 ABP ABQ RAP SBQ  zones 1 0 mids 2 choices 16 LPs 26515 cells<2 59 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 4
- 5 AAP ABQ RAP SBQ  zones 1 0 mids 2 choices 16 LPs 5069 cells<2 39 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 1
- 6 ABP AAQ RAP SBQ  zones 1 0 mids 2 choices 16 LPs 24 cells<2 12 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
- 7 AAP AAQ RAP SBQ  zones 1 0 mids 2 choices 16 LPs 30324 cells<2 62 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 4
- 8 ABP ABQ RBP SAQ  zones 1 0 mids 2 choices 16 LPs 28 cells<2 14 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
- 9 AAP ABQ RBP SAQ  zones 1 0 mids 2 choices 16 LPs 32 cells<2 16 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
-10 ABP AAQ RBP SAQ  zones 0 0 mids 2 choices 16 LPs 1 cells<2 1 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
-11 AAP AAQ RBP SAQ  zones 1 0 mids 2 choices 16 LPs 28 cells<2 14 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
-12 ABP ABQ RAP SAQ  zones 1 0 mids 2 choices 16 LPs 17032 cells<2 54 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 3
-13 AAP ABQ RAP SAQ  zones 1 0 mids 2 choices 16 LPs 28379 cells<2 67 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 4
-14 ABP AAQ RAP SAQ  zones 0 0 mids 2 choices 16 LPs 1 cells<2 1 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 0
-15 AAP AAQ RAP SAQ  zones 1 0 mids 2 choices 16 LPs 17200 cells<2 58 cells=2 0 open cells 0 in 0 choices; fallbacks 0 failures 0 time 2
-cells 640, all closed: True
+A above P, A above Q, R below P, S below Q | cells 96 open 0 exact leaves 12961 largest bound 1.999972 seconds 46
+A above P, A below Q, R below P, S below Q | cells 110 open 0 exact leaves 17478 largest bound 1.999989 seconds 60
+A above P, A above Q, R above P, S below Q | cells 104 open 0 exact leaves 34515 largest bound 1.999985 seconds 113
+A below P, A below Q, R above P, S below Q | cells 103 open 0 exact leaves 35167 largest bound 1.999971 seconds 114
+A below P, A below Q, R above P, S above Q | cells 80 open 0 exact leaves 18368 largest bound 1.999967 seconds 60
+A above P, A below Q, R above P, S above Q | cells 106 open 0 exact leaves 28106 largest bound 1.999866 seconds 92
+A below P, A below Q, R below P, S below Q | cells 96 open 0 exact leaves 4814 largest bound 1.999972 seconds 20
+A above P, A above Q, R above P, S above Q | cells 87 open 0 exact leaves 15959 largest bound 1.999988 seconds 53
+A above P, A below Q, R above P, S below Q | cells 64 open 0 exact leaves 4601 largest bound 1.999844 seconds 16
+A below P, A above Q, R below P, S below Q | cells 35 open 0 exact leaves 35 largest bound 0.400378 seconds 0
+A below P, A above Q, R above P, S below Q | cells 35 open 0 exact leaves 35 largest bound 1.997679 seconds 0
+A below P, A below Q, R below P, S above Q | cells 35 open 0 exact leaves 35 largest bound 1.994221 seconds 0
+A above P, A below Q, R below P, S above Q | cells 35 open 0 exact leaves 35 largest bound 1.994297 seconds 0
+A below P, A above Q, R below P, S above Q | cells 35 open 0 exact leaves 35 largest bound 0.000000 seconds 0
+A above P, A above Q, R below P, S above Q | cells 35 open 0 exact leaves 35 largest bound 1.994297 seconds 0
+A below P, A above Q, R above P, S above Q | cells 35 open 0 exact leaves 35 largest bound 0.314799 seconds 0
+cells 1091 open 0 exact leaves 172214 | all closed: True

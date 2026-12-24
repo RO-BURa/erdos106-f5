@@ -241,7 +241,7 @@ found. No single triple is forced to be at most 1 in any of the 39 classes.
 
 ### 6.4 Twenty-seven classes closed by exact certificates [certified]
 
-**Theorem (computer-assisted).** For 27 of the 67 scheduling classes, total ≤ 2 for all sides, tilts and positions. The classes are 0, 1, 3, 4, 6, 7, 8, 10, 11, 13, 14, 16, 17, 20, 24, 26, 29, 31, 33, 35, 44, 48, 49, 50, 59, 60, 61 (numbering of `size_certificates/reps.json`).
+**Theorem (computer-assisted).** For 27 of the 67 scheduling classes, total ≤ 2 for all sides, tilts and positions. The classes are 0, 1, 3, 4, 6, 7, 8, 10, 11, 13, 14, 16, 17, 20, 24, 26, 29, 31, 33, 35, 44, 48, 49, 50, 59, 60, 61 (numbering of `second_route/size_certificates/reps.json`).
 
 - **Inequalities used:** S1 for the paths, L3 for all pairs, S7 for the middle squares. All have hand proofs. Each S7 loss is min(pσ, left gap, right gap), and the three cases are treated separately.
 - **Method:** the only parameters are u_P ∈ [1, √2] for the two or three middle squares. On a box of these values every coefficient is replaced by a rational lower bound, which is valid because sides are ≥ 0. A dual vector is found in floating point, rounded, and checked

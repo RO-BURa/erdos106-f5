@@ -1,6 +1,6 @@
 # Wedge lemmas N22–N26: total ≤ 2 in every wedge
 
-Prepared by AI Assistant, 2026-12-24. Hand proofs, computer-assisted in N25 and N26. No outside review. See `PROOF_ASSEMBLY.md` for the whole argument.
+Prepared by AI Assistant, 2026-12-24. Hand proofs, computer-assisted in N25. No outside review. See `PROOF_ASSEMBLY.md` for the whole argument.
 
 Used: N7, N8, N9 (its proof), N10 (`LEMMAS_push.md`), N12 (`F5_REDUCTION.md`), L3 (pairs with φ).
 
@@ -195,17 +195,15 @@ the worst. For a = q/ν, 0 < ν ≤ 1, the root is at most ω/2 + Kf(y + νy/q)/
 
   yf + Kfy/(2ω) ≤ ω/2, yf + Kf(y + y/q)/(2ω) ≤ ω/2 + T(1 − x²)/(2x).
 
-These and (S), yf + √(Kf(y + y/q)) ≤ u_A, are inequalities in two variables T ∈ [0, 1], x ∈ [0, 1], with y/q = 1/(u(1 − tan(t/2))) ≤ 1.2072. `smallbox.py` proves all three with interval bounds (137 boxes).
+These and (S), yf + √(Kf(y + y/q)) ≤ u_A, are inequalities in two variables T ∈ [0, 1], x ∈ [0, 1], with y/q = 1/(u(1 − tan(t/2))) ≤ 1.2072. `box_check/boxes_exact.py` proves all three (167 boxes, exact fractions).
 
-*T ≥ 1.* (S) and (M) are checked for all t ∈ [π/4, π/2], x ∈ [0, 1], L, δ, p by `mixT1.cpp` with interval bounds: 1,873 boxes, none open. ∎
+*T ≥ 1.* (S) and (M) are checked for all t ∈ [π/4, π/2], x ∈ [0, 1], L, δ, p by `box_check/boxes_exact.py` with exact fractions: 1,955 boxes, none open. ∎
 
 ## N26 (steep lines that lean to the wall do not occur)
 
-**N26.** If total ≥ 2, no line of type − separating A from D has slope ≥ 1 (a vertical line with D on the wall side included).
+**N26.** If total > 2, no line of type − separating A from D has slope ≥ 1 (a vertical line with D on the wall side included).
 
-*Proof.* For slope ≥ 1 and vertices v of D, z of A: x_v − x_z ≤ y_v − y_z or x_v < x_z. If the right vertex of D is to the left of the left vertex of A, then d ≤ X_A, and a + b + d ≤ (x0 + q) + (x1 + q) = 1 − m(2 − u) < 1, a contradiction. So the first alternative holds for this pair. With Y_D + du_D ≤ 1 it reads
-d(2cos t_D + sin t_D) + Y_A + a·cos θ_A ≤ 1 + X_A. The other pairs (right or bottom vertex of D, left or top vertex of A) give eight cases. In each case a linear program with these rows, the path edges, the pairs with φ, N18 for A and B, A → D and B → E has maximum below 2: at most 1.975 at points. `steepcell.cpp` proves
-"below 2" for all tilts of P, A, B, D with 7,912 cells in total and checked dual vectors (padded floating point). ∎
+*Proof.* This is N31 (`LEMMAS_steep.md`), a hand proof. It replaces 7,912 cells of an earlier version. ∎
 
 ## Theorem (wedge)
 
@@ -213,7 +211,7 @@ d(2cos t_D + sin t_D) + Y_A + a·cos θ_A ≤ 1 + X_A. The other pairs (right or
 
 *Proof.* Assume total > 2. By N13 and N14 the lines between A and D and between B and E have normals with positive y-component, and P is below A and B as in N8. By N26 every type − line has slope < 1. Two lines of type −: N22. Two lines of type +: N23 or N24. One of each: N25. ∎
 
-This is computer-assisted in N25 (`smallbox.py`, `mixT1.cpp`) and in N26 (`steepcell.cpp`). The arithmetic there is padded double precision, not exact.
+This is computer-assisted in N25. The boxes there are checked with exact fractions.
 
 ## The other positions with one middle square
 

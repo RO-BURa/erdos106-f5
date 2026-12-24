@@ -1,6 +1,6 @@
 # N28 and N29: two shapes that close 45 of the 67 classes
 
-Prepared by AI Assistant, 2026-12-24. N28 is a hand proof. N29 is computer-assisted (padded double precision, not exact). Neither has had an outside review.
+Prepared by AI Assistant, 2026-12-24. N28 is a hand proof. N29 is computer-assisted, with exact fractions. Neither has had an outside review.
 
 Used: S1, S7, S8 (`LEMMAS_schedule.md`), L3 (`LEMMAS_loss.md`), N12 and N18 (`F5_REDUCTION.md`), N27 (`LEMMAS_skeleton.md`).
 
@@ -49,7 +49,7 @@ In every case total ≤ 2, a contradiction. ∎
 
 **Check.** `core_check/k_exact.py` checks the constants with exact fractions.
 
-**What it closes.** Exactly the 27 classes 0, 1, 3, 4, 6, 7, 8, 10, 11, 13, 14, 16, 17, 20, 24, 26, 29, 31, 33, 35, 44, 48, 49, 50, 59, 60, 61. These were closed by the rational certificates of `size_certificates/`, which are no longer needed. They remain as a second proof.
+**What it closes in the list of 67 classes.** Exactly the 27 classes 0, 1, 3, 4, 6, 7, 8, 10, 11, 13, 14, 16, 17, 20, 24, 26, 29, 31, 33, 35, 44, 48, 49, 50, 59, 60, 61. These were closed by the rational certificates of `second_route/size_certificates/`, which are no longer needed. They remain as a second proof.
 
 ## N29
 
@@ -63,8 +63,8 @@ This is N27 without the condition on the tilts. No edge for the pairs AR, AS, PS
 - N18 and L1 for the four neighbour pairs;
 - when needed, a case split over the separating lines of any of the ten pairs. This uses only that the squares are disjoint.
 
-There are 640 cells, and none is open (`core_check/run.py`, about half a minute). ∎
+Tilts are given by tan(t/2), so all coefficients are rational. There are 1,091 cells, and none is open. The case splits end in 172,214 linear programs, and each bound is checked with exact fractions (`core_check/skelexact.py`, about five minutes). An earlier program in double precision, written separately, closed the same statement. ∎
 
-**What it closes.** Exactly the 18 classes 2, 5, 23, 25, 27, 34, 36, 43, 45, 46, 47, 51, 52, 53, 54, 62, 64, 65. Before, these needed 246 separate choices and 30,091 cells (`skeleton_check/`), which remain as a second route.
+**What it closes in the list of 67 classes.** Exactly the 18 classes 2, 5, 23, 25, 27, 34, 36, 43, 45, 46, 47, 51, 52, 53, 54, 62, 64, 65. Before, these needed 246 separate choices and 30,091 cells (`second_route/skeleton_check/`), which remain as a second route.
 
-**Check.** 5,562 of the 6,652 real layouts contain the skeleton. In 66,744 random cells around them, no row and no case split was violated.
+**Check.** 5,562 of the 6,652 real layouts contain the skeleton. On 600 of them, with random cells around them, no row and no case split was violated (`core_check/rowtest29.py`).

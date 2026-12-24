@@ -1,7 +1,7 @@
 # layouts -> skeleton coordinates, found from the coordinates only (no class numbers); also tests S7 directly
 import numpy as np,itertools
 L=[]
-for f in('../order_check/lay0.txt','../order_check/lay1.txt'):
+for f in('../second_route/order_check/lay0.txt','../second_route/order_check/lay1.txt'):
     for l in open(f):
         q=l.split()
         if len(q)>=27:L.append(np.array(q[2:27],float))

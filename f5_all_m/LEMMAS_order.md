@@ -53,7 +53,7 @@ Multiply by c. The right side becomes c − mc² + mcs + s − ms(c + s) = u −
 
 ## What they cover
 
-Write "choice" for one assignment of above/below to all path neighbours in one scheduling class. The 30 classes with two or three middle squares have 2,720 choices. The count is done by `order_check/lem.py`.
+Write "choice" for one assignment of above/below to all path neighbours in one scheduling class. The 30 classes with two or three middle squares have 2,720 choices. The count is done by `second_route/order_check/lem.py`.
 
 | Lemma (first that applies) | Choices closed |
 |---|---|

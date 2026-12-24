@@ -1,134 +1,15 @@
-type + kind 1 A- B- push of D: max 1.9331 (1.43 1.57 0.78) CLOSED 179 cells
-type + kind 1 A- B- push of E: max 1.9331 (0.14 1.57 0.79) CLOSED 179 cells
-type + kind 1 A- B+ push of D: max 1.7810 (0.61 1.57 0.78) CLOSED 29 cells
-type + kind 1 A- B+ push of E: max 1.9400 (0.00 1.57 0.79) CLOSED 465 cells
-type + kind 1 A+ B- push of D: max 1.9400 (1.57 1.57 0.79) CLOSED 465 cells
-type + kind 1 A+ B- push of E: max 1.7810 (0.96 1.57 0.78) CLOSED 29 cells
-type + kind 2 A- B- push of D: max 1.9293 (1.42 1.57 0.78) CLOSED 377 cells
-type + kind 2 A- B+ push of D: max 1.7608 (0.59 1.33 0.79) CLOSED 29 cells
-type + kind 2 A+ B- push of D: max 1.9318 (1.43 1.57 0.78) CLOSED 693 cells
-type - kind 1 A- B- push of D: max 2.0000 (1.57 0.00 0.00)
-type - kind 1 A- B- push of E: max 2.0000 (0.00 0.00 0.00)
-type - kind 1 A- B+ push of D: max 1.9523 (0.79 0.53 1.57) CLOSED 251 cells
-type - kind 1 A- B+ push of E: max 2.0000 (0.00 0.00 0.00)
-type - kind 1 A+ B- push of D: max 2.0000 (1.57 0.00 0.00)
-type - kind 1 A+ B- push of E: max 1.9523 (0.78 0.53 0.01) CLOSED 251 cells
-type - kind 2 A- B- push of D: max 2.0000 (1.57 0.00 0.00)
-type - kind 2 A- B+ push of D: max 1.9414 (0.80 0.51 0.00) CLOSED 245 cells
-type - kind 2 A+ B- push of D: max 2.0000 (1.57 0.00 1.57)
-- kind 1 A- B- pusher D case 0: max 1.8670 (1.27 0.89 0.00) CLOSED 87 cells
-- kind 1 A- B- pusher D case 1: max 1.8670 (1.27 0.89 1.57) CLOSED 143 cells
-- kind 1 A- B- pusher D case 2: max 1.8463 (1.25 0.79 0.00) CLOSED 87 cells
-- kind 1 A- B- pusher D case 3: max 1.8670 (1.27 0.89 1.57) CLOSED 169 cells
-- kind 1 A- B- pusher D case 4: max 1.8670 (1.27 0.89 0.00) CLOSED 87 cells
-- kind 1 A- B- pusher D case 5: max 1.8670 (1.27 0.89 0.00) CLOSED 137 cells
-- kind 1 A- B- pusher D case 6: max 1.8463 (1.25 0.79 0.00) CLOSED 87 cells
-- kind 1 A- B- pusher D case 7: max 1.8463 (1.25 0.79 1.57) CLOSED 143 cells
-- kind 1 A- B- pusher E case 0: max 1.8670 (0.30 0.89 0.00) CLOSED 87 cells
-- kind 1 A- B- pusher E case 1: max 1.8670 (0.30 0.89 1.57) CLOSED 143 cells
-- kind 1 A- B- pusher E case 2: max 1.8463 (0.32 0.79 0.00) CLOSED 87 cells
-- kind 1 A- B- pusher E case 3: max 1.8670 (0.30 0.89 1.57) CLOSED 169 cells
-- kind 1 A- B- pusher E case 4: max 1.8670 (0.30 0.89 0.00) CLOSED 87 cells
-- kind 1 A- B- pusher E case 5: max 1.8670 (0.30 0.89 0.00) CLOSED 137 cells
-- kind 1 A- B- pusher E case 6: max 1.8463 (0.32 0.79 0.00) CLOSED 87 cells
-- kind 1 A- B- pusher E case 7: max 1.8463 (0.32 0.79 1.57) CLOSED 143 cells
-- kind 1 A- B+ pusher D case 0: max 1.9144 (0.85 1.03 0.00) CLOSED 63 cells
-- kind 1 A- B+ pusher D case 1: max 1.9144 (0.85 1.03 1.57) CLOSED 103 cells
-- kind 1 A- B+ pusher D case 2: max 1.8902 (0.89 0.79 0.00) CLOSED 47 cells
-- kind 1 A- B+ pusher D case 3: max 1.9144 (0.85 1.03 1.57) CLOSED 95 cells
-- kind 1 A- B+ pusher D case 4: max 1.9144 (0.85 1.03 0.00) CLOSED 63 cells
-- kind 1 A- B+ pusher D case 5: max 1.9144 (0.85 1.03 0.00) CLOSED 87 cells
-- kind 1 A- B+ pusher D case 6: max 1.8902 (0.89 0.79 0.00) CLOSED 47 cells
-- kind 1 A- B+ pusher D case 7: max 1.8902 (0.89 0.79 1.57) CLOSED 71 cells
-- kind 1 A- B+ pusher E case 0: max 1.9057 (0.08 1.05 0.00) CLOSED 117 cells
-- kind 1 A- B+ pusher E case 1: max 1.9057 (0.08 1.05 0.00) CLOSED 239 cells
-- kind 1 A- B+ pusher E case 2: max 1.8687 (0.08 0.79 0.00) CLOSED 91 cells
-- kind 1 A- B+ pusher E case 3: max 1.9057 (0.07 1.05 1.57) CLOSED 217 cells
-- kind 1 A- B+ pusher E case 4: max 1.9057 (0.08 1.05 0.00) CLOSED 115 cells
-- kind 1 A- B+ pusher E case 5: max 1.9057 (0.07 1.05 0.00) CLOSED 193 cells
-- kind 1 A- B+ pusher E case 6: max 1.8687 (0.09 0.79 0.00) CLOSED 91 cells
-- kind 1 A- B+ pusher E case 7: max 1.8687 (0.09 0.79 0.00) CLOSED 159 cells
-- kind 1 A+ B- pusher D case 0: max 1.9057 (1.50 1.05 0.00) CLOSED 117 cells
-- kind 1 A+ B- pusher D case 1: max 1.9057 (1.50 1.05 1.57) CLOSED 239 cells
-- kind 1 A+ B- pusher D case 2: max 1.8687 (1.49 0.79 0.00) CLOSED 91 cells
-- kind 1 A+ B- pusher D case 3: max 1.9057 (1.50 1.05 1.57) CLOSED 217 cells
-- kind 1 A+ B- pusher D case 4: max 1.9057 (1.50 1.05 0.00) CLOSED 115 cells
-- kind 1 A+ B- pusher D case 5: max 1.9057 (1.50 1.05 0.00) CLOSED 193 cells
-- kind 1 A+ B- pusher D case 6: max 1.8687 (1.49 0.79 0.00) CLOSED 91 cells
-- kind 1 A+ B- pusher D case 7: max 1.8687 (1.49 0.79 0.00) CLOSED 159 cells
-- kind 1 A+ B- pusher E case 0: max 1.9144 (0.72 1.03 0.00) CLOSED 63 cells
-- kind 1 A+ B- pusher E case 1: max 1.9144 (0.72 1.03 1.57) CLOSED 103 cells
-- kind 1 A+ B- pusher E case 2: max 1.8902 (0.68 0.79 0.00) CLOSED 47 cells
-- kind 1 A+ B- pusher E case 3: max 1.9144 (0.72 1.03 1.57) CLOSED 95 cells
-- kind 1 A+ B- pusher E case 4: max 1.9144 (0.72 1.03 0.00) CLOSED 63 cells
-- kind 1 A+ B- pusher E case 5: max 1.9144 (0.72 1.03 0.00) CLOSED 87 cells
-- kind 1 A+ B- pusher E case 6: max 1.8902 (0.68 0.79 0.00) CLOSED 47 cells
-- kind 1 A+ B- pusher E case 7: max 1.8902 (0.68 0.79 0.00) CLOSED 71 cells
-- kind 1 A+ B- pusher A case 0: max 2.0000 (1.57 0.00 0.00)
-- kind 1 A+ B- pusher A case 1: max 2.0000 (1.57 0.00 0.00)
-- kind 1 A+ B- pusher A case 2: max 2.0177 (1.31 0.79 0.00)
-- kind 1 A+ B- pusher A case 3: max 2.0177 (1.31 0.79 0.00)
-- kind 1 A+ B- pusher A case 4: max 2.0000 (1.57 0.00 0.00)
-- kind 1 A+ B- pusher A case 5: max 2.0000 (1.57 0.00 1.57)
-- kind 1 A+ B- pusher A case 6: max 2.0177 (1.31 0.79 0.00)
-- kind 1 A+ B- pusher A case 7: max 2.0177 (1.31 0.79 0.00)
-- kind 2 A- B- pusher D case 0: max 1.8148 (1.27 0.79 0.00) CLOSED 65 cells
-- kind 2 A- B- pusher D case 1: max 1.8148 (1.27 0.78 1.57) CLOSED 119 cells
-- kind 2 A- B- pusher D case 2: max 1.8259 (1.33 0.79 0.00) CLOSED 59 cells
-- kind 2 A- B- pusher D case 3: max 1.8259 (1.33 0.79 0.00) CLOSED 135 cells
-- kind 2 A- B- pusher D case 4: max 1.8148 (1.27 0.79 0.00) CLOSED 65 cells
-- kind 2 A- B- pusher D case 5: max 1.8148 (1.27 0.79 0.00) CLOSED 105 cells
-- kind 2 A- B- pusher D case 6: max 1.8259 (1.33 0.79 0.00) CLOSED 59 cells
-- kind 2 A- B- pusher D case 7: max 1.8259 (1.33 0.79 0.00) CLOSED 103 cells
-- kind 2 A- B+ pusher D case 0: max 1.9065 (0.91 1.04 0.00) CLOSED 51 cells
-- kind 2 A- B+ pusher D case 1: max 1.9065 (0.91 1.04 1.57) CLOSED 87 cells
-- kind 2 A- B+ pusher D case 2: max 1.8633 (0.97 0.79 0.00) CLOSED 35 cells
-- kind 2 A- B+ pusher D case 3: max 1.9065 (0.91 1.04 1.57) CLOSED 79 cells
-- kind 2 A- B+ pusher D case 4: max 1.9065 (0.91 1.04 0.00) CLOSED 51 cells
-- kind 2 A- B+ pusher D case 5: max 1.9065 (0.91 1.04 0.00) CLOSED 69 cells
-- kind 2 A- B+ pusher D case 6: max 1.8633 (0.97 0.79 0.00) CLOSED 35 cells
-- kind 2 A- B+ pusher D case 7: max 1.8633 (0.97 0.79 0.00) CLOSED 51 cells
-- kind 2 A+ B- pusher D case 0: max 1.8650 (1.37 1.05 0.00) CLOSED 97 cells
-- kind 2 A+ B- pusher D case 1: max 1.8650 (1.37 1.05 0.00) CLOSED 187 cells
-- kind 2 A+ B- pusher D case 2: max 1.8314 (1.32 0.79 0.00) CLOSED 69 cells
-- kind 2 A+ B- pusher D case 3: max 1.8650 (1.37 1.05 1.57) CLOSED 185 cells
-- kind 2 A+ B- pusher D case 4: max 1.8650 (1.37 1.05 0.00) CLOSED 97 cells
-- kind 2 A+ B- pusher D case 5: max 1.8650 (1.37 1.05 0.00) CLOSED 145 cells
-- kind 2 A+ B- pusher D case 6: max 1.8314 (1.32 0.79 0.00) CLOSED 69 cells
-- kind 2 A+ B- pusher D case 7: max 1.8315 (1.32 0.79 1.57) CLOSED 119 cells
-- kind 1 A+ B- pusher A D3 E3 case 0: max 1.9484 (1.14 0.79 0.00) CLOSED 99 cells
-- kind 1 A+ B- pusher A D3 E3 case 1: max 1.9484 (1.14 0.79 0.00) CLOSED 195 cells
-- kind 1 A+ B- pusher A D3 E3 case 2: max 1.9484 (1.14 0.79 0.00) CLOSED 123 cells
-- kind 1 A+ B- pusher A D3 E3 case 3: max 1.9484 (1.14 0.79 1.57) CLOSED 281 cells
-- kind 1 A+ B- pusher A D3 E3 case 4: max 1.9484 (1.14 0.79 0.00) CLOSED 99 cells
-- kind 1 A+ B- pusher A D3 E3 case 5: max 1.9484 (1.14 0.79 1.57) CLOSED 185 cells
-- kind 1 A+ B- pusher A D3 E3 case 6: max 1.9484 (1.14 0.79 0.00) CLOSED 123 cells
-- kind 1 A+ B- pusher A D3 E3 case 7: max 1.9484 (1.14 0.79 0.00) CLOSED 259 cells
-- kind 1 A+ B- pusher A D3 E4 case 0: max 1.7948 (0.78 0.20 0.79) CLOSED 23 cells
-- kind 1 A+ B- pusher A D3 E4 case 1: max 1.9099 (1.31 0.11 0.79) CLOSED 341 cells
-- kind 1 A+ B- pusher A D3 E4 case 2: max 1.7948 (0.78 0.19 0.79) CLOSED 23 cells
-- kind 1 A+ B- pusher A D3 E4 case 3: max 1.9809 (1.57 0.00 0.79) CLOSED 817 cells
-- kind 1 A+ B- pusher A D3 E4 case 4: max 1.7948 (0.78 0.19 0.79) CLOSED 23 cells
-- kind 1 A+ B- pusher A D3 E4 case 5: max 1.9099 (1.31 0.11 0.79) CLOSED 339 cells
-- kind 1 A+ B- pusher A D3 E4 case 6: max 1.7948 (0.78 0.20 0.79) CLOSED 23 cells
-- kind 1 A+ B- pusher A D3 E4 case 7: max 1.9809 (1.57 0.00 0.79) CLOSED 797 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E3 case 0: max 1.9484 (1.14 0.79 0.00) CLOSED 83 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E3 case 1: max 1.9484 (1.14 0.79 0.00) CLOSED 143 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E3 case 2: max 1.9484 (1.14 0.79 0.00) CLOSED 101 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E3 case 3: max 1.9484 (1.14 0.79 0.00) CLOSED 229 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E3 case 4: max 1.9484 (1.14 0.79 0.00) CLOSED 83 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E3 case 5: max 1.9484 (1.14 0.79 0.00) CLOSED 133 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E3 case 6: max 1.9484 (1.14 0.79 0.00) CLOSED 101 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E3 case 7: max 1.9484 (1.14 0.79 0.00) CLOSED 207 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E4 case 0: max 1.7475 (0.77 0.76 0.79) CLOSED 23 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E4 case 1: max 1.9040 (1.17 0.18 0.79) CLOSED 251 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E4 case 2: max 1.7475 (0.77 1.05 0.79) CLOSED 23 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E4 case 3: max 1.9798 (1.51 0.06 0.79) CLOSED 763 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E4 case 4: max 1.7475 (0.77 0.47 0.79) CLOSED 23 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E4 case 5: max 1.9040 (1.17 0.18 0.79) CLOSED 249 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E4 case 6: max 1.7475 (0.77 0.43 0.79) CLOSED 23 cells
-mirrored II, - kind 1 A+ B- pusher A D3 E4 case 7: max 1.9798 (1.51 0.06 0.79) CLOSED 743 cells
-case 0 closed: 5127 boxes, depth 31
-case 1 closed: 2547 boxes, depth 21
-case 2 closed: 109 boxes, depth 9
-case 3 closed: 23 boxes, depth 9
+kind 1 A above B below | to the wall, slope>=1 | cells 8 open 0 largest bound 1.95781 []
+kind 1 A above B below | away from the wall | cells 8 open 0 largest bound 1.98100 []
+kind 1 A below B above | to the wall, slope>=1 | cells 8 open 0 largest bound 1.95618 []
+kind 1 A below B above | to the wall, slope<=1 | cells 8 open 0 largest bound 1.87269 []
+kind 1 A below B above | away from the wall | cells 8 open 0 largest bound 1.55604 []
+kind 1 A below B below | to the wall, slope>=1 | cells 8 open 0 largest bound 1.92687 []
+kind 1 A below B below | away from the wall | cells 8 open 0 largest bound 1.96283 []
+kind 2 A above B below | to the wall, slope>=1 | cells 8 open 0 largest bound 1.95781 []
+kind 2 A above B below | away from the wall | cells 8 open 0 largest bound 1.97588 []
+kind 2 A below B above | to the wall, slope>=1 | cells 8 open 0 largest bound 1.95618 []
+kind 2 A below B above | to the wall, slope<=1 | cells 8 open 0 largest bound 1.87269 []
+kind 2 A below B above | away from the wall | cells 8 open 0 largest bound 1.54480 []
+kind 2 A below B below | to the wall, slope>=1 | cells 8 open 0 largest bound 1.92687 []
+kind 2 A below B below | away from the wall | cells 8 open 0 largest bound 1.96954 []
+cells 112 all closed: True

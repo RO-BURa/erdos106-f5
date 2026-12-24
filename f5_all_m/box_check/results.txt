@@ -1,0 +1,12 @@
+N25, T<=1: closed, 167 boxes
+N25, T>=1: closed, 1955 boxes
+one middle, D at the top, E 1: closed, 5081 boxes
+one middle, D at the top, E 2: closed, 2469 boxes
+one middle, D at the edge: closed, 117 boxes
+one middle, D at the side: closed, 25 boxes
+N31, last inequality: closed, 333 boxes
+all closed, 10147 boxes, exact fractions
+step 3, S<=C: closed, 15 intervals
+step 3, S>=C: closed, 25 intervals
+step 4 (ii) and g>0.1: closed, 487 intervals
+step 4 (i): closed, 35 intervals
