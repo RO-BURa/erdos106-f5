@@ -1,0 +1,3 @@
+type + boxes 1251 ok 515 infeasible 111 stuck 0
+type - boxes 649 ok 245 infeasible 80 stuck 0
+m <= 0.145 ALL OK

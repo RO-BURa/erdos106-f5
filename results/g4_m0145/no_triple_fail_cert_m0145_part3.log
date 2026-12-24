@@ -1,0 +1,3 @@
+boxes 200000 queue 13
+boxes 400000 queue 13
+part 3 boxes 987463 ok 493732 stuck 0 m <= 0.145 ALL OK

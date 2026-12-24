@@ -2387,3 +2387,148 @@ This is the small-tilt stability question around the equality families (1/2)^3, 
   orientation/type handling stated. Constants: (P+) small t 0.00624, §9.6 bracket ≥ 0.598, t < 0.3559; top-vertex
   width alone only to ≈ 0.113 (rest via (I)). Script headers fixed; "unprocessed" count added to final lines.
 - Referee's recomputed §9.6 constants at 1/9: (u − 1)/T ≥ 0.7688, G/X ≤ 0.9191, K/X ≥ 0.4101.
+
+## Beyond 1/9 (started 2026-12-23, after v3.5)
+- **Top vertex of a type '+' square, hand proof to m < (2 − √2)/4 ≈ 0.1464.** Let ℓ (normal n at angle θ ∈ [t, π/2 + t])
+  be C's separating edge line; n·(p − V) ≥ 0 on C. Since K's top-left normal does not separate, some P2 ∈ C has
+  n_TL·(P2 − V) ≤ 0; with n·(P2 − V) ≥ 0 this gives dx2 = x2 − V_x ≥ 0 and dy2 ≥ −dx2·cot θ ≥ −dx2/T.
+  C meets S_q at P1 (y1 < k). If n_TL·(P1 − V) < 0, P1 is in the same wedge, so x1 ≥ kc + H·T with H = V_y − y1 ≥ k(u − 1),
+  and kc + k(u − 1)T ≥ k because (c + s − 1)s − c(1 − c) = (1 − c)(1 − s) ≥ 0: P1 ∉ S_q. So P1 is beyond the top-left
+  line: x1 − V_x ≤ −D/T with D = V_y − y1 ≥ H. Then (1, T)·(P2 − P1) ≥ D/T + DT = D/(sc), while for C this is
+  ≤ |(1, T)|·m√2 = m√2/c. So k(u − 1) ≤ D ≤ m√2 s, i.e. k(1 − tan(t/2)) ≤ m√2 (since (u − 1)/s = 1 − tan(t/2)).
+  With k ≥ 1/2 − m and 1 − tan(π/8) = 2 − √2: impossible for m < (2 − √2)/4. (Old width bound: only to 0.1132.)
+  Grid scan `code/ext0125/topvertex_scan.py` at m = 0.125: no feasible C (consistent).
+- **Channel triangle with the top-pair loss:** in the double notch, total ≤ 2 + m − L_b − L_t with
+  L_t ≥ k_L(1/c_L − 1), so we may assume k_L(1/c_L − 1) < m. Then the triangle step holds to m ≈ 0.127 (grid).
+- Still to check for 1/8: §9.6 σ_ℓ < 0 and D′(v) ≤ 0 use the old width k(u − 1)/T ≥ m√2 (fails at 1/8);
+  (P+) for t < 0.04 at 1/8; dn_tilt, (★) at 0.125; §9.6 constants (G/X > 1 at 1/8); band failure at 0.13 ✓.
+- **§9.6 σ_ℓ < 0 to 0.1464:** v is C's lowest vertex and C has a point with x ≤ Tp_x (else C is beyond the top-right
+  edge line), so v_x − Tp_x ≤ v_x − min_C x = m sin φ ≤ m (not m√2). D′(v_x) ≤ −k(u − 1) + mT ≤ 0 when
+  (√2 − 1)k ≥ m, i.e. m ≤ (√2 − 1)/(2√2) ≈ 0.1464.
+- **Runs at m = 1/8 (code/ext0125/), all pass:** channel_tri_cert.py with k_L(1/c_L − 1) < m (125 boxes);
+  star_farkas.py (1,317), star_farkas_sub2.py (693); case_e_cert.py (765); dn_tilt_cert.py with |k − k_L| < m
+  (3,247; without that prune it fails at k = 0.37, k_L = 0.57); plus_lowt.py on t ∈ [0.01, 0.04] (1,870,755 + 401,377);
+  s96_cert.py: §9.6 case (b) without X ≥ G (3,183 boxes at m = 1/8; with m as a box variable on [1/9, 1/8]: 8,171 boxes): when Z = X − G < 0 it checks a(U − 1) + Z > 0 and the
+  crossing condition directly; Z ≥ 0 near t = 0 via c_t(1 − tan(t/2)) ≥ γ/k; K ≥ 0 used as a lower bound.
+  (P+) t < 0.01 by hand at 1/8: g ≥ 0.0625, g²/(2b) ≥ 0.00347 > 0.0028 ≥ k(1 − c)/T.
+- Other hand constants at 1/8: gate 0.252 < 0.375; G small-t 0.1506; caseb κ = 3 ≥ 2.33; channel step (2) 0.043;
+  Q2 ≥ 1/4 − 2m = 0 with strict inequality; label lemma strict at 1/8. S1, S2 proofs are m-free.
+- Counterexample search, smallest side ≤ 1/8 (code/ext0125/search5_m0125.py, seeds 51–53, 3,194 climbs, 40 min each):
+  best 1.99999999999999 after repair; raw 2.0000000000000004 with violation 7.8e-16 (rounding). No counterexample.
+- Referee pass on 3.6 (review4/): no mathematical error. Added: channel lemma holds "unless total ≤ 2 via the bottom
+  or top pair's own loss" (mirror step needs k(1/c − 1) < m); §9.6 bracket marked as the m ≤ 1/9 fact; κ = 3 in §9.3 (b);
+  t = 0 line in §6; no-double-label stops exactly at 1/8 as written. Channel certificate margin is thin (−6.6e-5,
+  worst on the pruning boundary k_L(1/c_L − 1) = m).
+- **Version 3.6 released: Theorem A for m ≤ 1/8.** Next bottleneck above 1/8: Q2 (§7) at exactly 1/8, then channel
+  triangle ≈ 0.127, band failure 0.13 (certified), (P+) below 0.15.
+
+## Beyond 1/8 (after v3.6)
+- **Q2 / S3′ (axis RB, uncapped branch) to m ≤ 1/6 [proved].** Besides E1 = m − L_b ≤ a − k(u − 1) and
+  E2 = m − L_l ≤ β − k(1/c − 1) − (k_L − x0 − ks)T, use E4 = total − 2 ≤ k_L + m − k − L_b ≤ k_L − k + a − k(u − 1)
+  (from q ≤ 1 − k, Lemma P on LB–RT, and b ≤ 1 − k − L_b). With the fit β ≤ (ks − a)/T, the combination
+  E2 + T·E4 + E1/T eliminates a and k_L and equals k·br + mT with −br/T = g(t) and
+  g − 1/2 = (1 − c)(s − (1 − c)/2)/s² ≥ 0. So the sum is ≤ T(m − k/2) ≤ 0 when k ≥ 2m, true for m ≤ 1/6.
+  Weights 1, T, 1/T are positive, so min(E1, E2, E4) ≤ 0. The case condition β < k(1 − c)c/s is not even used.
+  (LP check code/ext0125/q2_lp.py: without E4 the LP max is +1.6e-6 at m = 0.13; with E4 it is < 0 up to 0.18.)
+- **Channel triangle to ≈ 0.168 [certified at 0.13 and 0.16, code/ext013/channel_tri_cert.py].** Total > 2 and the top
+  pair's loss give x2 < m − k_L(1/c_L − 1), so B′_x ≤ max(0, m − k_L(1/c_L − 1)) + k_L s_L (was m + k_L s_L). The mirror
+  step uses x0 < m − k(1/c − 1) in the same way.
+- Label lemma to 0.1329 with p > (1 − 2m)/u: (1 − 2m)(1/u − 3/(2u²)) ≤ −0.04289(1 − 2m) ≤ 1/2 − 4m for m ≤ 0.13288
+  (1/u − 3/(2u²) increases on [1, √2]).
+- Target m ≤ 0.13: band failure certified at 0.13 exactly; hand constants at 0.13: gate 0.2575 < 0.37, (k, k) ∈ K
+  0.239, channel step (2) 0.0329, G small t 0.137, caseb κ ≥ 2.846 (analytic t ≤ 0.5: 1.4817 > 1.4794, tight),
+  §9.3 (e) 0.7072 < 0.74, (P+) t < 0.008 by hand (0.00268 > 0.00226). Runs started in code/ext013/.
+- **Runs at m = 0.13 (code/ext013/), all pass:** plus_cert.py t ≥ 0.04 (708,723 + 79,775 boxes), plus_lowt.py
+  t ∈ [0.008, 0.04] (4,820,861 + 964,051), dn_tilt_cert.py (6,131), case_e_cert.py (959), s96_cert.py with m on
+  [1/8, 0.13] (6,213), channel_tri_cert.py (35). (★): with only the old rows it fails at 0.13 (62,842 stuck boxes);
+  adding |k − k_L| ≤ m, k, k_L ≤ (1 + m)/2 and k + k_L ≤ 1 as linear rows makes both sub-cases pass (1,541 and 663).
+- Referee pass on 3.7 (review5/): no mathematical error. Fixed: the mirror step of the channel lemma now states
+  x0 < m − k(1/c − 1) and that the certificate applies with roles swapped; case (b)'s analytic part is only for
+  t < 0.001 (the 1.4817 > 1.4794 check was unnecessary, and "0.13" is not a limit for it); label lemma to 0.13288.
+- Counterexample search, smallest side ≤ 0.13 (code/ext013/search5_m013.py, seeds 61–63, 3,555 climbs): best
+  1.99999999999999 after repair; raw 2.0000000000000013 with violation 6.9e-16 (rounding). No counterexample.
+- **Version 3.7 released: Theorem A for m ≤ 0.13.** Above ≈ 0.133 the corner labelling of §4 is no longer proved, so a
+  new starting point is needed for the rest of the range (up to 1/3).
+
+## Beyond 0.13: a big square spanning an axis (started after v3.7)
+- Numerical search (code/span/spanmap.py, 15 min per range, ~50 climbs each): with big square 0 spanning the x-axis,
+  best total 1.750 for smallest side in [0.13, 0.18] and 1.877 in [0.16, 0.21]; from 0.2 on the condition is weak
+  and equality layouts (total 2) appear. So spanning is far from extremal below about 0.18.
+- Capacity beyond a supporting line of a spanning P (Lemma T, maximised over directions and positions;
+  code/span/maxcap.py): about 0.395 at m = 0.14, 0.406 at 0.15, 0.416 at 0.16 — above 1/2 − m, so one big square
+  may fit next to P.
+- Directions with capacity > 1/2 − m (code/span/arcs.py, sampling): at most 2 separate arcs for m ≤ 0.16; up to 4 arcs
+  for m ≥ 0.18, but then the three best arc maxima sum to at least 0.23 less than 2 − m − p.
+- Plan for a proof of "no spanning big square" to about 0.16: (i) each other big square lies beyond a supporting line
+  of P whose direction is in one of at most two arcs; (ii) show two big squares cannot use the same arc (both would
+  sit in the same corner region of [0,1]² \ P); then three big squares need three arcs, a contradiction. Step (ii)
+  is the missing piece; step (i) needs an interval check over (p, t, position).
+- Feasibility (code/span/span4big_n.py, smallest side in [m, m + 0.005], all of squares 0–3 ≥ 1/2 − m, square 0
+  spanning the x-axis): no valid layout found for m = 0.14, 0.15, 0.16 (97, 75, 64 climbs); valid layouts exist at
+  m = 0.17 (best total 1.721: P side 0.546, tilt 0.278, others 0.325, 0.35, 0.325). With the wider range [m, m + 0.05]
+  the (2/3, 1/3, 1/3, 1/3) layout appears from smallest side 0.18. So "a spanning big square leaves room for at most
+  two more big squares" is plausible up to about 0.165, and total ≤ 2 holds with a large margin beyond that.
+- Structure for a proof (m < 1/6): (a) a big Q cannot pass the left or right vertex of P (slab argument: on columns in
+  [x_lo, x_hi] Q is entirely above or entirely below P); (b) Q cannot straddle P's top (or bottom) vertex, because the
+  gap to the wall is < 2m < 1/2 − m and a square sitting in the 90° cone above the apex needs height q·u ≥ q;
+  so every big Q lies in one of the four corner regions cut off by P's edge lines; (c) a corner region holds at most
+  one big square (needs a two-square bound in a right triangle; legs are not balanced, so 3/2·cap is not enough in
+  general — use the actual legs); (d) at most two corner regions have room for a big square (sampled for m ≤ 0.16;
+  needs an interval check over p, t and P's position). (c) and (d) are the open pieces.
+- For (c): Lemma P gives, for two big squares Q1, Q2 in the same corner region, disjoint sub-intervals of lengths q1, q2
+  inside their projections on x or on y, so q1 + q2 ≤ the region's extent on that axis. For the top-left region of a
+  '+' tilted P: x-extent ≤ T_x = x_lo + pc, y-extent ≤ 1 − ℓ(0) with ℓ the top-left edge line. Plain extents are
+  borderline (x_lo + pc can exceed 1 − 2m), so the scheduled pair must also be fitted under the sloped edge (the
+  square on the right sits higher). Open: the part of a big square that dips into the wall strip x < x_lo below L.
+- (c) via plain projections fails (code/span/region_ext.py): edge regions of a spanning P with capacity > 1/2 − m can
+  reach the full side length on one axis and exceed 1 − 2m by up to 0.05–0.12 on the other, so Lemma P's extent bound
+  does not exclude two big squares in one region. Next idea: a two-square bound inside the region that uses the slope
+  of P's edge (the second square must sit higher), or a box-by-box certificate in (p, t, x_lo, y_lo) that two squares
+  of side 1/2 − m cannot be placed (e.g. via separating-direction LP relaxations as in the (★) certificates).
+- **No spanning big square up to m = 0.16 [certified, code/span/span_cert.py, 64 t-parts each for m ∈ [0.13288, MT],
+  MT = 0.14, 0.15, 0.16, all ALL OK; the p box was fixed to the m = 0.14 range in that run, so the final run at 0.16 with p ∈ [0.34, 0.58]: 2,015,064 boxes, ALL OK].** Argument (total > 2, P big, x-window [x_lo, x_lo + w] with x_lo < m and
+  x_lo + w > 1 − m, type '+' by mirror): (1) each other big square Q meets the slab of columns [x_lo, x_hi] (its window
+  is longer than m) and lies entirely above or entirely below P there (a segment in the slab from above to below P
+  crosses P). (2) In the wall strips Q dips at most dip = m²/√((1/2 − m)² − m²) below the end vertex (lowest vertex
+  v in the strip: Q's lower-right edge at angle φ must reach column x_lo above L, and sin φ ≤ v_x/q < m/(1/2 − m)).
+  (3) Squares on one side have total area at most that side's area (closed form via trapezoids). (4) A square below P
+  is separated by a line with n_y ≤ 0, so its side is at most max over those directions of the Lemma-T capacity, which
+  has the closed form max of (c x_lo + s y_lo + pcs)/u and (s(1 − x_lo − ps) + c y_lo)/u (and mirror forms above).
+  Cases 2 + 1 and 3 + 0 then contradict q1² + q2² ≥ (q1 + q2)²/2, q1 + q2 > 2 − m − p − q3, q > 1/2 − m.
+  So the label lemma holds to m ≤ 0.16 (was 0.13288).
+- Plan v3.8 (m ≤ 0.14): rerun at 0.14 the band-failure certificates (dbl, no-triple), (P+) (t ≥ 0.04 and
+  t ∈ [0.004, 0.04]; hand bound below 0.004), (★), dn_tilt, case_e, s96 up to 0.14; hand constants at 0.14 are fine
+  (channel step (2) margin 0.013).
+- Adjacent double failure at 0.14: the reduced certificate gets stuck (t ≈ 0.49, t_l ≈ 0.39, k ≈ 0.38, k_l ≈ 0.52,
+  k_r ≈ 0.48). Fix: total = m + (k + k_l) + (k_r + q) ≤ m + (k + k_l) + 1 − L_r, so a failing pair's loss may be taken
+  as max(L′, 1 − sum of its two sides). With that, dbl_reduced_cert.py passes at 0.14 (code/ext014/).
+- (★) at 0.14: with the old rows it fails (t, t_L ≈ 0.75). Added row k(1/c − 1) + k_L(1/c_L − 1) ≤ m (else the bottom and
+  top pairs' own losses give total ≤ 2); then sub 1 passes (2,013 boxes) and sub 2 passes (411).
+- dn_tilt at 0.14: false without the same condition (cases (ii)/(iii) at t = t_L = π/4, k ≈ 0.365, k_L = 0.5);
+  with the prune k(1/c − 1) + k_L(1/c_L − 1) ≥ m ⇒ closed, it passes (2,905 boxes).
+- no_triple part 0 at 0.14: 4,393,915 boxes, all OK. (P+) t ∈ [0.004, 0.04], type '+': 7,109,079 boxes OK; type '−'
+  exceeded 8M boxes in one run, rerun in three t pieces (plus_lowt_part.py).
+- Counterexample search, smallest side ≤ 0.14 (code/ext014/search5_m014.py, seed 71, 1,187 climbs): best 1.99999999999999; raw 2.0 with violation 4.7e-16. No counterexample.
+- no_triple at 0.14 with the sum prune (k1 + k2 + k3 + k4 ≤ 2 − m closes the box): 132,593 + 205,085 + 402,379 +
+  458,161 boxes, all OK (without the prune part 0 alone took 4.4M boxes and parts 1–2 ran for hours).
+- (P+) small t at 0.14: the hand bound with k-dependent g = kc/(1 + c) − m and b ≤ min((1 + m)/2, k + m) covers
+  t < 0.0081 (grid check small_t_hand.py; RHS written kc·tan(t/2)); certificates cover the rest ('+' [0.004, 0.04]:
+  7.1M boxes; '−' [0.0081, 0.04] in pieces: 277 + 329 + 1,288,715 + 7,652,601 + 2,001,719). A single run on
+  [0.004, 0.01] or [0.008, 0.009] ran for hours, while the pieces [0.0081, 0.0085] and [0.0085, 0.009] took seconds
+  (depth-first order).
+- Referee pass on 3.8 (review6/): no error for m ≤ 0.14. The 0.16 claim for no-spanning needed the p box widened
+  (rerun: 2,015,064 boxes OK). Text fixes: end directions and n_y ≤ 0 reason in §4 (4); (★) now proves "(★) or total ≤ 2".
+- **Version 3.8 released: Theorem A for m ≤ 0.14.** Next limits: channel step (2) and both top-vertex steps at
+  ≈ 0.146, (P+) below 0.15, no-spanning certified to 0.16.
+
+## Version 3.9 notes (2026-12-23)
+- (P+) at m = 0.145 without new rows fails near k = 1/2 − m, b = 1/2, t ≈ 0.46, τ ≈ 0.35 (margin crosses 0 at m ≈ 0.1445).
+  Fixed by k + b > 1 − m and b − k < m − b(1/c′ − 1) (right pair's own loss with q ≤ 1 − b). Numerical margin with
+  the rows: 0.0012 at m = 0.145, 0.0009 at m = 0.15 (t ≥ 0.04). The same rows make the low-tilt pieces far smaller
+  ([0.007, 0.008]: 826 boxes instead of hours).
+- Hand steps widened: §5 step 2 to 0.1621 (k + k_l ≤ 1); §6 top vertex and §9.6 σ_ℓ < 0 to (2 − √2)/(6 − 2√2) ≈ 0.1847
+  (projection on the direction of C's separating edge gives D ≤ m sin β; for §9.6 a separating line through C's lowest
+  vertex with slope max(−T, −cot φ)); channel step (2) to 1/4 and §9.3 (e) to 1/5 (ks ≤ (k/c)/2 with own losses).
+- At m = 0.15 the double band-failure check (§5) gets stuck near t = 0.54, t_l = 0.40, t_r = 0.39, k = 0.396,
+  k_l = k_r = 0.498: there m + k + k_r + 1 − τ_Y is exactly 2, so a further loss is needed (next step).
+- The small-t (P+) hand bound at t = 0.0055 fails at m = 0.15; the low-tilt certificate must start lower there.

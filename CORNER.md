@@ -130,7 +130,7 @@ Then the total is ≤ 2.
 - Every three squares sum to more than 1, so there is no schedulable triple, no axis 3-chain and (Yang) no guillotine cut.
 - The four largest sides lie in (1/2 − m, 1/2 + m), where m is the smallest side, and any two of them sum to more than 1 − m.
 
-**Label lemma** [proved]. Assume the total exceeds 2 and m < 0.0858 (version 3.2: m ≤ 1/10; version 3.4: m ≤ 1/8, see `F5_PROOF.md` §4). Take two big squares scheduled on some axis. The first one's window starts before m and the second one's ends after 1 − m. A big square cannot do both on one axis, because its window is shorter than 1 − 2m. Checking all six pairs shows the four big squares take the four corner types exactly once. Each one's bounding box is within m of the two walls of its own corner.
+**Label lemma** [proved]. Assume the total exceeds 2 and m < 0.0858 (version 3.2: m ≤ 1/10; version 3.4: m ≤ 1/8, see `F5_PROOF.md` §4; the whole theorem holds for m ≤ 1/8 since 3.6). Take two big squares scheduled on some axis. The first one's window starts before m and the second one's ends after 1 − m. A big square cannot do both on one axis, because its window is shorter than 1 − 2m. Checking all six pairs shows the four big squares take the four corner types exactly once. Each one's bounding box is within m of the two walls of its own corner.
 
 **What is open.**
 - **G4 itself.** [numerical] It holds in every sampled layout with no guillotine cut, no axis 3-chain and no schedulable triple. Adversarial searches over about 2,000 restarts found no failure. Proving it needs a quantitative bound on how far the four big squares can tilt and slide away from their corners. That is the small-tilt stability question in a cleaner form: only C may tilt a lot.
